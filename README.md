@@ -53,7 +53,7 @@ Queries run on your computer and read the byte ranges they need. A small result 
 
 ## Tables and coverage
 
-The row counts below describe the November 16 build from EOIR’s September 2026 release. The 98 stored source tables include the publisher’s 1,051-row `eoirdb_schema` reference table; totals mix units and do not count unique cases or people.
+The row counts below describe the December 20 build from the DOJ EOIR archive dated November 1, 2026 (retrieved 2026-12-20). The database stores 97 source tables (19 core + 78 lookup); the publisher’s `eoirdb_schema` reference sheet remains in the DOJ archive but is no longer stored as a table (see the changelog). Totals mix units and do not count unique cases or people.
 
 - **Coverage.** Proceedings carry `OSC_DATE`s from 1990 (early years are incomplete)
   and a handful of sentinel and future dates; the registry's `1990-2026` is the range of
@@ -63,22 +63,22 @@ The row counts below describe the November 16 build from EOIR’s September 2026
 
 | Table | Source file | Description | ~Rows |
 |-------|-----------|-------------|------:|
-| `proceedings` | `B_TblProceeding.csv` | Proceedings: hearings, decisions, judges | 16,899,722 |
-| `cases` | `A_TblCase.csv` | Case-level demographics, custody, dates, attorney | 12,869,593 |
-| `charges` | `B_TblProceedCharges.csv` | Individual charges per proceeding | 19,270,794 |
-| `schedule` | `tbl_schedule.csv` | Hearing schedule, calendar type, adjournments | 48,492,125 |
-| `applications` | `tbl_Court_Appln.csv` | Applications for relief (asylum, etc.) | 16,460,394 |
-| `bonds` | `D_TblAssociatedBond.csv` | Bond hearing records and amounts | 1,654,849 |
-| `representatives` | `tbl_RepsAssigned.csv` | Attorney representation records | 27,105,444 |
-| `motions` | `tbl_Court_Motions.csv` | Motions filed in proceedings | 9,178,220 |
-| `appeals` | `tblAppeal.csv` | Appeals to Board of Immigration Appeals | 1,585,540 |
-| `custody_history` | `tbl_CustodyHistory.csv` | Custody status changes | 10,279,713 |
-| `case_identifiers` | `A_TblCaseIdentifier.csv` | Case ID cross-references | 2,669,114 |
-| `juvenile_history` | `tbl_JuvenileHistory.csv` | Juvenile designation records | 3,183,371 |
-| `lead_rider` | `tbl_Lead_Rider.csv` | Lead/rider case relationships | 2,678,697 |
-| `case_priority_history` | `tbl_CasePriorityHistory.csv` | Priority code changes | 151,250 |
-| `attorneys` | `tbl_EOIR_Attorney.csv` | Attorney registry | 411,877 |
-| `pro_bono` | `tblProBono.csv` | Pro bono screening records | 68,485 |
+| `proceedings` | `B_TblProceeding.csv` | Proceedings: hearings, decisions, judges | 16,977,771 |
+| `cases` | `A_TblCase.csv` | Case-level demographics, custody, dates, attorney | 12,917,132 |
+| `charges` | `B_TblProceedCharges.csv` | Individual charges per proceeding | 19,360,286 |
+| `schedule` | `tbl_schedule.csv` | Hearing schedule, calendar type, adjournments | 48,896,352 |
+| `applications` | `tbl_Court_Appln.csv` | Applications for relief (asylum, etc.) | 16,550,333 |
+| `bonds` | `D_TblAssociatedBond.csv` | Bond hearing records and amounts | 1,664,943 |
+| `representatives` | `tbl_RepsAssigned.csv` | Attorney representation records | 27,312,598 |
+| `motions` | `tbl_Court_Motions.csv` | Motions filed in proceedings | 9,323,788 |
+| `appeals` | `tblAppeal.csv` | Appeals to Board of Immigration Appeals | 1,599,713 |
+| `custody_history` | `tbl_CustodyHistory.csv` | Custody status changes | 10,338,874 |
+| `case_identifiers` | `A_TblCaseIdentifier.csv` | Case ID cross-references | 2,712,741 |
+| `juvenile_history` | `tbl_JuvenileHistory.csv` | Juvenile designation records | 3,189,164 |
+| `lead_rider` | `tbl_Lead_Rider.csv` | Lead/rider case relationships | 2,688,803 |
+| `case_priority_history` | `tbl_CasePriorityHistory.csv` | Priority code changes | 151,293 |
+| `attorneys` | `tbl_EOIR_Attorney.csv` | Attorney registry | 413,071 |
+| `pro_bono` | `tblProBono.csv` | Pro bono screening records | 68,736 |
 
 ### Lookup tables
 
@@ -87,10 +87,10 @@ All files in the `Lookup/` directory are loaded with the `lu_` prefix (78 tables
 | Table | Description | Key columns |
 |-------|-------------|-------------|
 | `lu_nationality` | Country/nationality codes | 251 |
-| `lu_language` | Language codes | 743 |
+| `lu_language` | Language codes | 747 |
 | `lu_base_city` | Immigration court locations | 97 |
-| `lu_hearing_location` | Hearing locations & detention type | 1,381 |
-| `lu_judge` | Immigration judge codes | 1,840 |
+| `lu_hearing_location` | Hearing locations & detention type | 1,387 |
+| `lu_judge` | Immigration judge codes | 1,881 |
 | `lu_charges` | Charge codes | 252 |
 | `lu_court_decision` | Court decision codes (by case type) | 217 |
 | `lu_app_decision` | Application decision codes | 14 |
@@ -142,11 +142,11 @@ Values that cannot be converted to their documented type become NULL; type conve
 - **`cases.C_BIRTHDATE` is 100% NULL** (redacted at source). No age-based
   analysis is possible from this database.
 - **Code values are normalized, so lookup joins do not need `TRIM()`.** About
-  45% of proceedings have no usable decision code once blanks are counted,
-  rather than the roughly 32% raw NULL rate.
-- **Proceedings vs cases granularity:** 16.5M proceedings belong to 12.7M
+  44% of proceedings have no usable decision code (blank source values are
+  stored as NULL since the July 2026 normalization).
+- **Proceedings vs cases granularity:** 17.0M proceedings belong to 12.9M
   cases, or about 1.3 proceedings per case. Neither count establishes unique
-  people. About 20% of
+  people. About 18% of
   proceedings have no completion date (pending) — condition outcome rates on
   completion.
 - **Dates:** scheduled-future hearing dates are legitimate; a small number of
@@ -382,3 +382,12 @@ python refresh_20261116.py --archive source-archive-2026-10-01.zip
 ```
 
 The release script verifies the entire ZIP before parsing, extracts one CSV at a time, preserves the ZIP and refuses to overwrite an existing partial build. It requires 25 GiB free at startup and keeps a 5 GiB extraction reserve, using one DuckDB thread, a 1 GiB buffer pool and at most 1 GiB spill. Engine limits do not cap total process memory. The general `build_database.py` workflow remains available for future source editions.
+
+
+### December 20, 2026 — November 2026 source refresh
+
+This release contains **175,777,707 stored rows across 97 source tables** (19 core + 78 lookup), plus three views and internal metadata tables. It uses the DOJ EOIR archive dated November 1, 2026 (ZIP Last-Modified 2026-11-02; the edition the DOJ FOIA page listed as "October 2026"), retrieved December 20, 2026, and was built with the standard `build_database.py`. Relative to the 2026-11-16 release, all 97 substantive source tables remain, no table lost rows, and the publisher's `eoirdb_schema` reference sheet is no longer stored as a table — `build_database.py` loads the archive's `EOIR Case Data/` and `Lookup/` directories; the sheet's identity is recorded with the release evidence. The database is 5,095,567,360 bytes, SHA-256 `db8a8812d439bbfbf4186c0f06fead87159f236454c7064c5c317300d9cf10b3`.
+
+The independent streaming audit hashed and counted all 98 CSV members. Ninety-six of the 97 stored tables exactly match their nonempty raw record counts. The case source contains **157 records with invalid UTF-8**, which the established importer skips; 12,917,132 case rows are stored from 12,917,289 raw records. The source also has malformed tab-separated records: permissive parsing, padding and typed coercion follow the existing pipeline and do not establish raw-cell equality. No untyped fallback was used. All builder checks passed (charge-lookup coverage 99.997%, floor 99.9%).
+
+Source hashes, per-table counts, the source-record reconciliation and the baseline comparison are in `releases/2026-12-20` on GitHub. The original ZIP (4,640,147,601 bytes, SHA-256 `e43dd93fe362bc60d0d357efdf533528a9594145e6a8012e7cce10e2bcb75ab3`) is retained locally by the maintainer; the September archive remains published on Hugging Face as `source-archive-2026-10-01.zip`. The release was published with datapond-build 0.1.5: database, `DICTIONARY.md` and `release-manifest.json` land in a single Hugging Face commit, the card is pinned to that immutable revision, and every file's exact identity is verified at the final revision before the registry entry moves. Use the immutable release commit when citing or downloading.

@@ -21,203 +21,138 @@ size_categories:
 
 # EOIR Immigration Court Database
 
-Explore U.S. immigration court cases, proceedings, hearings, charges, applications for relief, representation and appeals from the Executive Office for Immigration Review (EOIR) public Freedom of Information Act (FOIA) records. The hosted DuckDB database supports analysis of court workloads, case timelines and recorded outcomes without first rebuilding the source files.
+Explore U.S. immigration court cases, proceedings, hearings, charges,
+applications for relief, representation and appeals from the Executive
+Office for Immigration Review (EOIR) public Freedom of Information Act
+(FOIA) records. The hosted DuckDB database supports analysis of court
+workloads, case timelines and recorded outcomes without first rebuilding
+the source files.
 
-The hosted file contains **174,560,256 rows across 98 tables**. Tables describe different units: a case can have several proceedings, hearings and applications. Choose that unit before counting records. The documented plausible proceeding filing-date range is 1990–2026, with incomplete early coverage; it is not a claim of a complete historical census.
+This release is built from the DOJ EOIR case-data archive dated
+November 1, 2026 (ZIP Last-Modified 2026-11-02, retrieved 2026-12-20).
+Tables describe different units: a case can have several proceedings,
+hearings and applications. Choose that unit before counting records. The
+documented plausible proceeding filing-date range is 1990-2026, with
+incomplete early coverage; it is not a claim of a complete historical
+census.
 
-Start with the Python or R examples below. For outcome analysis, distinguish completed from pending proceedings and inspect missing decision codes. Birth dates are redacted, and some dates require validity checks. The table guide explains keys and prepared views; source-cleaning and build instructions follow the analyst guide.
+For outcome analysis, distinguish completed from pending proceedings and
+inspect missing decision codes. Birth dates are redacted at source
+(`cases.C_BIRTHDATE` is 100% NULL), and some dates require validity
+checks: cap dates to 1950-2035 before computing durations. About 44% of
+proceedings have no usable decision code once blanks are counted. Use the
+prepared `v_proceedings_full` view to avoid duplicate decision-lookup
+keys.
+**175,777,707 rows across 97 tables.**
 
-<a id="quick-start"></a>
+| Table | Description | Row Count | Column Count |
+|---|---|---|---|
+| `schedule` | Hearing schedule entries with calendar type and adjournments | 48,896,352 | 30 |
+| `representatives` | Attorney representation records | 27,312,598 | 11 |
+| `charges` | Individual charges per proceeding | 19,360,286 | 5 |
+| `proceedings` | Proceedings: hearings, decisions, judges, charges | 16,977,771 | 38 |
+| `applications` | Applications for relief (asylum, cancellation, etc.) | 16,550,333 | 6 |
+| `cases` | Case-level demographics, custody, dates, attorney info | 12,917,132 | 39 |
+| `custody_history` | Custody status change records | 10,338,874 | 5 |
+| `motions` | Motions filed in proceedings | 9,323,788 | 43 |
+| `juvenile_history` | Juvenile designation records | 3,189,164 | 6 |
+| `case_identifiers` | Case ID cross-references | 2,712,741 | 3 |
+| `lead_rider` | Lead/rider case relationships | 2,688,803 | 11 |
+| `bonds` | Bond hearing records and amounts | 1,664,943 | 31 |
+| `appeals` | Appeals to Board of Immigration Appeals | 1,599,713 | 17 |
+| `appeal2` | Loaded from tblAppeal2.csv | 1,294,454 | 3 |
+| `attorneys` | Attorney registry | 413,071 | 7 |
+| `appeal_fed_courts` | Loaded from tblAppealFedCourts.csv | 184,372 | 4 |
+| `case_priority_history` | Priority code changes | 151,293 | 5 |
+| `three_mbr_referrals` | Loaded from tblThreeMbrReferrals.csv | 85,206 | 4 |
+| `pro_bono` | Pro bono screening records | 68,736 | 65 |
+| `lu_judge_base_city` | Loaded from tblLookupJudgeBaseCity.csv | 13,027 | 27 |
+| `lu_insta` | Loaded from tblLookupINSTA.csv | 9,744 | 5 |
+| `lu_inmate` | Loaded from tblLookupInmate.csv | 4,851 | 12 |
+| `lu_inmate_housing` | Loaded from tblInmateHousing.csv | 4,752 | 7 |
+| `lu_responsible_party` | Loaded from tblResponsibleParty.csv | 3,381 | 6 |
+| `lu_judge` | Immigration judge codes | 1,881 | 18 |
+| `lu_insaddress` | Loaded from tblLookUpINSAddress.csv | 1,470 | 10 |
+| `lu_hearing_location` | Hearing location codes | 1,387 | 28 |
+| `lu_insloc` | Loaded from tblLookupINSLOC.csv | 1,020 | 7 |
+| `lu_bia` | Loaded from tblLookupBIA.csv | 906 | 9 |
+| `lu_language` | Language codes | 747 | 6 |
+| `lu_holidays` | Loaded from tblLookupHolidays.csv | 613 | 7 |
+| `lu_notice` | Loaded from tblLookupNOTICE.csv | 598 | 7 |
+| `lu_district_location` | Loaded from tblLookupDistrictLocation.csv | 290 | 6 |
+| `lu_office_location` | Loaded from tblLookupOfficeLocation.csv | 266 | 6 |
+| `lu_alien_nat` | Loaded from tblLookupAlienNat.csv | 256 | 7 |
+| `lu_country` | Loaded from tblLookupCountry.csv | 254 | 6 |
+| `lu_charges` | Charge codes and descriptions | 252 | 12 |
+| `lu_nationality` | Nationality/country codes | 251 | 8 |
+| `lu_appeal_issues` | Loaded from tblLookupAppealIssues.csv | 248 | 6 |
+| `lu_biacluster` | Loaded from tblLookup_BIACluster.csv | 244 | 8 |
+| `lu_court_decision` | Court decision codes (by case type) | 217 | 9 |
+| `lu_bar_code_type` | Loaded from tblBarCodeType.csv | 141 | 7 |
+| `lu_adjournment` | Adjournment reason codes | 124 | 8 |
+| `lu_case_identifier` | Loaded from tblLookUpCaseIdentifier.csv | 122 | 6 |
+| `lu_base_city` | Immigration court locations | 97 | 98 |
+| `lu_in_tr_pr` | Loaded from tblLookupInTrPr.csv | 94 | 8 |
+| `lu_insoffice` | Loaded from tblINSoffice.csv | 75 | 6 |
+| `lu_motion_type` | Motion type codes | 72 | 22 |
+| `lu_state` | U.S. state codes | 59 | 6 |
+| `lu_bia_decision` | BIA decision codes | 55 | 6 |
+| `lu_special_issue` | Loaded from tblLookupSpecialIssue.csv | 43 | 6 |
+| `lu_application` | Application type codes | 40 | 15 |
+| `lu_teams` | Loaded from tblTeams.csv | 37 | 6 |
+| `lu_hold_reason` | Loaded from tblLookupHoldReason.csv | 37 | 6 |
+| `lu_schedule_type` | Schedule type codes | 36 | 8 |
+| `lu_callup_reasons` | Loaded from tblLookupCallup_Reasons.csv | 30 | 7 |
+| `lu_cal_type` | Calendar type codes | 29 | 6 |
+| `lu_dddecision_types` | Loaded from tblLookUpDDDecisionTypes.csv | 23 | 8 |
+| `lu_panels` | Loaded from tblPanels.csv | 20 | 6 |
+| `lu_appeal_type` | Loaded from tbllookupAppealType.csv | 19 | 7 |
+| `lu_board_motions` | Loaded from tblLookupBoardMotions.csv | 18 | 10 |
+| `lu_priority` | Loaded from tblLookupPriority.csv | 16 | 7 |
+| `lu_br_deduct_codes` | Loaded from tbl_br_DeductCodes.csv | 15 | 3 |
+| `lu_app_decision` | Application decision codes | 14 | 7 |
+| `lu_intr_pr_lang` | Loaded from tblLookupIntrPrLang.csv | 14 | 6 |
+| `lu_transcribers` | Loaded from tblLookupTranscribers.csv | 14 | 11 |
+| `lu_case_type` | Case type codes | 13 | 7 |
+| `lu_dec_code` | Loaded from tblDecCode.csv | 12 | 6 |
+| `lu_filing_method_party` | Loaded from tblLookupFiling_Method_Party.csv | 10 | 6 |
+| `lu_filed_by` | Loaded from tblLookupFiledBy.csv | 9 | 6 |
+| `lu_comment_type_board` | Loaded from tblLookupCommentTypeBoard.csv | 9 | 6 |
+| `lu_contact_change` | Loaded from tblLookupContactChange.csv | 9 | 6 |
+| `lu_torture_conv_id` | Loaded from tblTortureConvID.csv | 8 | 6 |
+| `lu_ins_clock_entry_status` | Loaded from tblLookup_INS_Clock_Entry_Status.csv | 8 | 6 |
+| `lu_3_mbr_referred_reason` | Loaded from tblLookup3MbrReferredReason.csv | 7 | 5 |
+| `lu_category` | Loaded from tbllookup_Category.csv | 7 | 6 |
+| `lu_vote` | Loaded from tblLookupVote.csv | 7 | 6 |
+| `lu_juvenile` | Loaded from tblLookup_Juvenile.csv | 6 | 5 |
+| `lu_service_method` | Loaded from tblLookupService_Method.csv | 6 | 6 |
+| `lu_case_priority` | Loaded from tblLookup_CasePriority.csv | 6 | 8 |
+| `lu_fee_status` | Loaded from tblLookupFeeStatus.csv | 5 | 6 |
+| `lu_consulted_with` | Loaded from tblLookupConsultedWith.csv | 5 | 6 |
+| `lu_biadecision_type` | Loaded from tblLookupBIADecisionType.csv | 5 | 6 |
+| `lu_in_tr_pr_agenda` | Loaded from tblLookupInTrPrAgenda.csv | 5 | 13 |
+| `lu_fed_court_decision` | Loaded from tblLookupFedCourtDecision.csv | 4 | 6 |
+| `lu_oaresponse` | Loaded from tblLookupOAResponse.csv | 4 | 6 |
+| `lu_components` | Loaded from tblLookupComponents.csv | 4 | 6 |
+| `lu_filing_method` | Loaded from tblLookupFiling_Method.csv | 4 | 6 |
+| `lu_final_disposition` | Loaded from tblLookupFinalDisposition.csv | 4 | 6 |
+| `lu_claimed_issue` | Loaded from tblLookupClaimedIssue.csv | 4 | 6 |
+| `lu_custody_status` | Custody status codes | 3 | 7 |
+| `lu_fee_type` | Loaded from tblLookupFeeType.csv | 3 | 7 |
+| `lu_allegation_stmt` | Loaded from tblLookUpAllegationStmt.csv | 3 | 6 |
+| `lu_region` | Loaded from tblLookupRegion.csv | 2 | 6 |
+| `lu_sex` | Loaded from tblLookupSex.csv | 2 | 6 |
+| `lu_in_tr_pr_lang_group` | Loaded from tblLookupInTrPrLangGroup.csv | 2 | 7 |
+| `lu_fed_court_remand_to` | Loaded from tblLookupFedCourtRemandTo.csv | 2 | 6 |
 
-## Start querying
-
-Preview removal proceeding records. A case can have several proceedings; this is not a count of people.
-
-`IDNPROCEEDING` identifies a proceeding, `OSC_DATE` is the documented filing-date field, and `RMV` is the code for removal proceedings.
-
-Choose R or Python. Install datapond once: use `install.packages("datapond")` in R, or run `python -m pip install datapond` in a terminal.
-
-### R
-
-```r
-library(datapond)
-con <- dp_connect("eoir")
-tryCatch({
-  DBI::dbExecute(con, "SET threads=1")
-  DBI::dbExecute(con, "SET memory_limit='128MiB'")
-  DBI::dbExecute(con, "SET max_temp_directory_size='0B'")
-  print(DBI::dbGetQuery(con, "SELECT IDNPROCEEDING, OSC_DATE, CASE_TYPE FROM proceedings WHERE CASE_TYPE='RMV' LIMIT 5"))
-}, finally = dp_disconnect(con))
-```
-
-### Python
-
-```python
-import datapond
-con = datapond.connect('eoir')
-try:
-    con.execute("SET threads=1")
-    con.execute("SET memory_limit='128MiB'")
-    con.execute("SET max_temp_directory_size='0B'")
-    print(con.execute("""SELECT IDNPROCEEDING, OSC_DATE, CASE_TYPE FROM proceedings WHERE CASE_TYPE='RMV' LIMIT 5""").fetchall())
-finally:
-    con.close()
-```
-
-Queries run on your computer and read the byte ranges they need. A small result can still require a large scan. These examples limit DuckDB to one thread and a 128 MiB buffer pool with disk spill disabled; that is not a limit on the entire R or Python process. Larger analyses may need more memory or a local download with enough disk space.
-
-<a id="additional-dataset-notes"></a>
-
-<a id="tables"></a>
-
-## Tables and coverage
-
-| Table | Description | Rows |
-|-------|-------------|------|
-| `proceedings` | Proceedings: hearings, decisions, judges, charges | 16,899,722 |
-| `cases` | Case-level demographics, custody, dates, attorney info | 12,869,593 |
-| `schedule` | Hearing schedule entries with calendar type and adjournments | 48,492,125 |
-| `representatives` | Attorney representation records | 27,105,444 |
-| `charges` | Individual charges per proceeding | 19,270,794 |
-| `applications` | Applications for relief (asylum, cancellation, etc.) | 16,460,394 |
-| `custody_history` | Custody status change records | 10,279,713 |
-| `motions` | Motions filed in proceedings | 9,178,220 |
-| `juvenile_history` | Juvenile designation records | 3,183,371 |
-| `lead_rider` | Lead/rider case relationships | 2,678,697 |
-| `case_identifiers` | Case ID cross-references | 2,669,114 |
-| `bonds` | Bond hearing records and amounts | 1,654,849 |
-| `appeals` | Appeals to Board of Immigration Appeals | 1,585,540 |
-| `appeal2` | Meaning not documented here; source file: tblAppeal2.csv | 1,283,643 |
-| `attorneys` | Attorney registry | 411,877 |
-| `appeal_fed_courts` | Meaning not documented here; source file: tblAppealFedCourts.csv | 183,628 |
-| `case_priority_history` | Priority code changes | 151,250 |
-| `three_mbr_referrals` | Meaning not documented here; source file: tblThreeMbrReferrals.csv | 85,059 |
-| `pro_bono` | Pro bono screening records | 68,485 |
-| `lu_judge_base_city` | Meaning not documented here; source file: tblLookupJudgeBaseCity.csv | 12,777 |
-| `lu_insta` | Meaning not documented here; source file: tblLookupINSTA.csv | 9,671 |
-| `lu_inmate` | Meaning not documented here; source file: tblLookupInmate.csv | 4,850 |
-| `lu_inmate_housing` | Meaning not documented here; source file: tblInmateHousing.csv | 4,752 |
-| `lu_responsible_party` | Meaning not documented here; source file: tblResponsibleParty.csv | 3,381 |
-| `lu_judge` | Immigration judge codes | 1,840 |
-| `lu_insaddress` | Meaning not documented here; source file: tblLookUpINSAddress.csv | 1,469 |
-| `lu_hearing_location` | Hearing location codes | 1,381 |
-| `lu_insloc` | Meaning not documented here; source file: tblLookupINSLOC.csv | 1,020 |
-| `lu_bia` | Meaning not documented here; source file: tblLookupBIA.csv | 895 |
-| `lu_language` | Language codes | 743 |
-| `lu_holidays` | Meaning not documented here; source file: tblLookupHolidays.csv | 613 |
-| `lu_notice` | Meaning not documented here; source file: tblLookupNOTICE.csv | 598 |
-| `lu_district_location` | Meaning not documented here; source file: tblLookupDistrictLocation.csv | 289 |
-| `lu_office_location` | Meaning not documented here; source file: tblLookupOfficeLocation.csv | 265 |
-| `lu_alien_nat` | Meaning not documented here; source file: tblLookupAlienNat.csv | 256 |
-| `lu_country` | Meaning not documented here; source file: tblLookupCountry.csv | 254 |
-| `lu_charges` | Charge codes and descriptions | 252 |
-| `lu_nationality` | Nationality/country codes | 251 |
-| `lu_appeal_issues` | Meaning not documented here; source file: tblLookupAppealIssues.csv | 248 |
-| `lu_biacluster` | Meaning not documented here; source file: tblLookup_BIACluster.csv | 244 |
-| `lu_court_decision` | Court decision codes (by case type) | 217 |
-| `lu_bar_code_type` | Meaning not documented here; source file: tblBarCodeType.csv | 141 |
-| `lu_adjournment` | Adjournment reason codes | 124 |
-| `lu_case_identifier` | Meaning not documented here; source file: tblLookUpCaseIdentifier.csv | 122 |
-| `lu_base_city` | Immigration court locations | 97 |
-| `lu_in_tr_pr` | Meaning not documented here; source file: tblLookupInTrPr.csv | 94 |
-| `lu_insoffice` | Meaning not documented here; source file: tblINSoffice.csv | 74 |
-| `lu_motion_type` | Motion type codes | 72 |
-| `lu_state` | U.S. state codes | 59 |
-| `lu_bia_decision` | BIA decision codes | 55 |
-| `lu_special_issue` | Meaning not documented here; source file: tblLookupSpecialIssue.csv | 43 |
-| `lu_application` | Application type codes | 40 |
-| `lu_teams` | Meaning not documented here; source file: tblTeams.csv | 37 |
-| `lu_hold_reason` | Meaning not documented here; source file: tblLookupHoldReason.csv | 37 |
-| `lu_schedule_type` | Schedule type codes | 36 |
-| `lu_callup_reasons` | Meaning not documented here; source file: tblLookupCallup_Reasons.csv | 30 |
-| `lu_cal_type` | Calendar type codes | 29 |
-| `lu_dddecision_types` | Meaning not documented here; source file: tblLookUpDDDecisionTypes.csv | 23 |
-| `lu_panels` | Meaning not documented here; source file: tblPanels.csv | 20 |
-| `lu_appeal_type` | Meaning not documented here; source file: tbllookupAppealType.csv | 19 |
-| `lu_board_motions` | Meaning not documented here; source file: tblLookupBoardMotions.csv | 18 |
-| `lu_priority` | Meaning not documented here; source file: tblLookupPriority.csv | 16 |
-| `lu_br_deduct_codes` | Meaning not documented here; source file: tbl_br_DeductCodes.csv | 15 |
-| `lu_app_decision` | Application decision codes | 14 |
-| `lu_intr_pr_lang` | Meaning not documented here; source file: tblLookupIntrPrLang.csv | 14 |
-| `lu_transcribers` | Meaning not documented here; source file: tblLookupTranscribers.csv | 14 |
-| `lu_case_type` | Case type codes | 13 |
-| `lu_dec_code` | Meaning not documented here; source file: tblDecCode.csv | 12 |
-| `lu_filing_method_party` | Meaning not documented here; source file: tblLookupFiling_Method_Party.csv | 10 |
-| `lu_filed_by` | Meaning not documented here; source file: tblLookupFiledBy.csv | 9 |
-| `lu_comment_type_board` | Meaning not documented here; source file: tblLookupCommentTypeBoard.csv | 9 |
-| `lu_contact_change` | Meaning not documented here; source file: tblLookupContactChange.csv | 9 |
-| `lu_torture_conv_id` | Meaning not documented here; source file: tblTortureConvID.csv | 8 |
-| `lu_ins_clock_entry_status` | Meaning not documented here; source file: tblLookup_INS_Clock_Entry_Status.csv | 8 |
-| `lu_3_mbr_referred_reason` | Meaning not documented here; source file: tblLookup3MbrReferredReason.csv | 7 |
-| `lu_category` | Meaning not documented here; source file: tbllookup_Category.csv | 7 |
-| `lu_vote` | Meaning not documented here; source file: tblLookupVote.csv | 7 |
-| `lu_juvenile` | Meaning not documented here; source file: tblLookup_Juvenile.csv | 6 |
-| `lu_service_method` | Meaning not documented here; source file: tblLookupService_Method.csv | 6 |
-| `lu_case_priority` | Meaning not documented here; source file: tblLookup_CasePriority.csv | 6 |
-| `lu_fee_status` | Meaning not documented here; source file: tblLookupFeeStatus.csv | 5 |
-| `lu_consulted_with` | Meaning not documented here; source file: tblLookupConsultedWith.csv | 5 |
-| `lu_biadecision_type` | Meaning not documented here; source file: tblLookupBIADecisionType.csv | 5 |
-| `lu_in_tr_pr_agenda` | Meaning not documented here; source file: tblLookupInTrPrAgenda.csv | 5 |
-| `lu_fed_court_decision` | Meaning not documented here; source file: tblLookupFedCourtDecision.csv | 4 |
-| `lu_oaresponse` | Meaning not documented here; source file: tblLookupOAResponse.csv | 4 |
-| `lu_components` | Meaning not documented here; source file: tblLookupComponents.csv | 4 |
-| `lu_filing_method` | Meaning not documented here; source file: tblLookupFiling_Method.csv | 4 |
-| `lu_final_disposition` | Meaning not documented here; source file: tblLookupFinalDisposition.csv | 4 |
-| `lu_claimed_issue` | Meaning not documented here; source file: tblLookupClaimedIssue.csv | 4 |
-| `lu_custody_status` | Custody status codes | 3 |
-| `lu_fee_type` | Meaning not documented here; source file: tblLookupFeeType.csv | 3 |
-| `lu_allegation_stmt` | Meaning not documented here; source file: tblLookUpAllegationStmt.csv | 3 |
-| `lu_region` | Meaning not documented here; source file: tblLookupRegion.csv | 2 |
-| `lu_sex` | Meaning not documented here; source file: tblLookupSex.csv | 2 |
-| `lu_in_tr_pr_lang_group` | Meaning not documented here; source file: tblLookupInTrPrLangGroup.csv | 2 |
-| `lu_fed_court_remand_to` | Meaning not documented here; source file: tblLookupFedCourtRemandTo.csv | 2 |
-
-<a id="coverage-fields-and-sources"></a>
-
-See the [data dictionary](https://github.com/ian-nason/eoir-database/blob/main/DICTIONARY.md) for column definitions.
-
-## Keys and joins
-
-The most important columns for joining tables:
-
-- **`IDNCASE`** — Primary case identifier. Links `cases`, `proceedings`, `representatives`, `schedule`, `bonds`, etc.
-- **`IDNPROCEEDING`** — Proceeding identifier within a case. Links `proceedings` to `charges`, `applications`, `schedule`.
-- **`BASE_CITY_CODE`** — Immigration court code. Join to `lu_base_city`.
-- **`IJ_CODE`** / **`JUDGE_CODE`** — Judge code. Join to `lu_judge`.
-- **`NAT`** / **`NAT_CODE`** — Nationality code. Join to `lu_nationality`.
-- **`DEC_CODE`** x **`CASE_TYPE`** — Decision code (compound key). Join to `lu_court_decision`.
-- **`CHARGE`** — Charge code. Join to `lu_charges` on `strCode`.
-- **`LANG`** — Language code. Join to `lu_language` on `strCode`.
-
-## Prepared views
-
-| View | Description |
-|------|-------------|
-| `v_proceedings_full` | Proceedings with decoded court, judge, nationality, and decision |
-| `v_first_hearing` | One row per case with first hearing date and timeline metrics |
-| `v_case_summary` | One row per case with demographics, representation, and outcome |
-
-## Interpret records and dates
-
-- `cases.C_BIRTHDATE` is 100% NULL (redacted), so this data cannot support age analyses.
-- About 45% of proceedings have no usable decision code once blanks are counted.
-- Historical audit counts of 16.5M proceedings and 12.7M cases imply about 1.3 proceedings per case, not a verified unique-person ratio.
-- Some upstream dates are invalid or in the future, including one proceeding dated 2029. Cap dates to 1950–2035 before computing durations; scheduled future hearings can be legitimate.
-- Normalized charge and language codes join without the earlier whitespace repair. Use the prepared proceeding view to avoid duplicate decision-lookup keys.
-
-<a id="duckdb-cli"></a>
-
-## More example queries
-
-Count recorded removal proceedings by court. This counts proceeding records, not people.
+## Query it remotely
 
 ```sql
-INSTALL httpfs;
-LOAD httpfs;
-ATTACH 'https://huggingface.co/datasets/Nason/eoir-database/resolve/main/eoir.duckdb' AS eoir (READ_ONLY);
+INSTALL httpfs; LOAD httpfs;
+ATTACH 'https://huggingface.co/datasets/Nason/eoir-database/resolve/d1327db288e40ca11736f0900c708c4ccb66210f/eoir.duckdb' AS eoir (READ_ONLY);
 
--- Query immediately
-SELECT court_name, COUNT(*) as proceeding_records
+-- Recorded removal proceedings by court (proceeding records, not people)
+SELECT court_name, COUNT(*) AS proceeding_records
 FROM eoir.v_proceedings_full
 WHERE CASE_TYPE = 'RMV'
 GROUP BY court_name
@@ -225,53 +160,73 @@ ORDER BY proceeding_records DESC
 LIMIT 10;
 ```
 
-<a id="advanced-access-quick-start"></a>
+Or with the datapond clients: Python `pip install datapond`, R `install.packages("datapond")`.
 
-## Other ways to connect
+This card is pinned to release revision `d1327db288e40ca11736f0900c708c4ccb66210f`: [`eoir.duckdb`](https://huggingface.co/datasets/Nason/eoir-database/resolve/d1327db288e40ca11736f0900c708c4ccb66210f/eoir.duckdb), [`DICTIONARY.md`](https://huggingface.co/datasets/Nason/eoir-database/resolve/d1327db288e40ca11736f0900c708c4ccb66210f/DICTIONARY.md), [`release-manifest.json`](https://huggingface.co/datasets/Nason/eoir-database/resolve/d1327db288e40ca11736f0900c708c4ccb66210f/release-manifest.json).
 
-### Python metadata inspection
+## Keys and joins
 
-This alternative inspects table metadata rather than answering an analyst question.
+- **`IDNCASE`** — primary case identifier; links `cases`, `proceedings`, `representatives`, `schedule`, `bonds`.
+- **`IDNPROCEEDING`** — proceeding identifier within a case; links `proceedings` to `charges`, `applications`, `schedule`.
+- **`BASE_CITY_CODE`** — immigration court code; join to `lu_base_city`.
+- **`IJ_CODE`** / **`JUDGE_CODE`** — judge code; join to `lu_judge`.
+- **`NAT`** / **`NAT_CODE`** — nationality code; join to `lu_nationality`.
+- **`DEC_CODE`** x **`CASE_TYPE`** — decision code (compound key); join to `lu_court_decision` (has duplicate keys — prefer `v_proceedings_full`).
+- **`CHARGE`** — charge code; join to `lu_charges` on `strCode`.
+- **`LANG`** — language code; join to `lu_language` on `strCode`.
 
-```python
-import duckdb
-con = duckdb.connect()
-con.sql("INSTALL httpfs; LOAD httpfs;")
-con.sql("""
-    ATTACH 'https://huggingface.co/datasets/Nason/eoir-database/resolve/main/eoir.duckdb'
-    AS eoir (READ_ONLY)
-""")
-con.sql("SELECT * FROM eoir._metadata").show()
-```
+Prepared views: `v_proceedings_full` (proceedings with decoded court,
+judge, nationality and decision), `v_first_hearing` (one row per case with
+first hearing date and timeline metrics), `v_case_summary` (one row per
+case with demographics, representation and outcome). The `_metadata` and
+`_columns` tables document every table and column.
 
-DuckDB uses HTTP range requests, so only the pages needed for your query are downloaded.
+## Source and license
 
-## Sources and maintenance
-
-### Source and license reference
-
-See the [data dictionary](https://github.com/ian-nason/eoir-database/blob/main/DICTIONARY.md) for column definitions and the [DOJ Executive Office for Immigration Review](https://www.justice.gov/eoir/foia-library-0) for the source. License: Public domain.
-
-### Data Source
-
-[EOIR FOIA Library](https://www.justice.gov/eoir/foia-library-0) -- updated monthly by the Executive Office for Immigration Review (U.S. Department of Justice). This is public domain U.S. government data.
-
-### Build source
-
-Built with [eoir-database](https://github.com/ian-nason/eoir-database). The database is assembled from the [EOIR FOIA data dump](https://www.justice.gov/eoir/foia-library-0).
-
-### License
-
-Database build code: MIT. Underlying data: public domain (U.S. government work).
-
-### GitHub
-
-Full source code, build instructions, and example analyses: [github.com/ian-nason/eoir-database](https://github.com/ian-nason/eoir-database)
+[EOIR FOIA Library](https://www.justice.gov/eoir/foia-library-0) — updated
+monthly by the Executive Office for Immigration Review (U.S. Department of
+Justice). Underlying data: public domain (U.S. government work). Build
+code: MIT. Full source code, build instructions, release evidence and
+example analyses: [github.com/ian-nason/eoir-database](https://github.com/ian-nason/eoir-database).
 
 
-### Changelog
+# Changelog
 
-#### 2026-09-14 — Data refresh (DOJ August 2026 file)
+## 2026-12-20 — Data refresh (DOJ archive dated November 1, 2026)
+
+- Rebuilt from the EOIR FOIA case-data archive dated 2026-11-01 (ZIP
+  Last-Modified 2026-11-02, retrieved 2026-12-20; the DOJ FOIA page listed
+  this edition as "October 2026"). Total rows 174,560,256 → 175,777,707
+  across 97 source tables (+3 views); `cases` 12,917,132, `proceedings`
+  16,977,771, `charges` 19,360,286, `schedule` 48,896,352. Proceedings
+  filed in 2026 to date: 537,203. No table lost rows.
+- Table-count convention: the database stores the 97 substantive tables
+  from the archive's `EOIR Case Data/` and `Lookup/` directories, which is
+  what the standard `build_database.py` loads. The 2026-11-16 release
+  additionally stored the publisher's 1,051-row
+  `Schema_Related/EOIRDB_Schema.csv` reference sheet as a 98th table
+  because its one-off release script iterated every CSV in the ZIP. That
+  sheet remains available in the DOJ archive (its identity is recorded in
+  `releases/2026-12-20/sources-2026-12-20.json`); the built-in `_metadata`
+  and `_columns` tables and `DICTIONARY.md` document the stored schema.
+- Independent streaming record audits reconcile the ZIP against the
+  database: 96 of 97 tables match their nonempty raw record counts
+  exactly; `cases` stores 12,917,132 of 12,917,289 raw records, the
+  difference being exactly the 157 invalid-UTF-8 source records the
+  established importer skips (159 in September). This is record-count
+  reconciliation, not raw-cell equality. Builder sanity and audit
+  regression checks: 0 failures; charge-lookup coverage 99.997%
+  (builder floor 99.9%).
+- Database: 5,095,567,360 bytes, SHA-256
+  `db8a8812d439bbfbf4186c0f06fead87159f236454c7064c5c317300d9cf10b3`.
+  Source ZIP: 4,640,147,601 bytes, SHA-256
+  `e43dd93fe362bc60d0d357efdf533528a9594145e6a8012e7cce10e2bcb75ab3`
+  (retained locally; the September archive remains published as
+  `source-archive-2026-10-01.zip` on Hugging Face). Published with
+  datapond-build 0.1.5: data, dictionary and release manifest in one
+  verified HF commit, card pinned to that immutable revision.
+
+## 2026-09-14 — Data refresh (DOJ August 2026 file)
 
 - Rebuilt from the EOIR FOIA case-data file dated 2026-09-01 (the "August
   2026" release). Total rows 169,184,982 → 173,278,686 across 97 tables
@@ -290,7 +245,7 @@ Full source code, build instructions, and example analyses: [github.com/ian-naso
 - Known caveats unchanged: a handful of upstream dates are in the future
   (one proceeding dated 2029); cap dates to 1950-2035 in analysis.
 
-#### 2026-07-06 — Full refresh + data-quality audit
+## 2026-07-06 — Full refresh + data-quality audit
 
 Rebuilt from the latest DOJ EOIR FOIA release (proceedings through 2026) and
 repaired after an independent SQL-verified audit.
@@ -313,39 +268,5 @@ repaired after an independent SQL-verified audit.
 **Known caveats** (see README for the full list)
 - `cases.C_BIRTHDATE` is 100% NULL (redacted at source) — no age analyses.
 - ~45% of proceedings have no usable decision code once blanks are counted.
-- Proceedings (16.5M) vs cases (12.7M): about 1.3 proceedings per case,
-  not a verified unique-person ratio. Cap dates to 1950-2035 before computing durations.
-
-
-### R with DBI and duckdb
-
-Install the dependencies once with `install.packages(c("DBI", "duckdb"))`.
-
-```r
-library(DBI)
-con <- dbConnect(duckdb::duckdb())
-dbExecute(con, "INSTALL httpfs")
-dbExecute(con, "LOAD httpfs")
-dbExecute(con, "ATTACH 'https://huggingface.co/datasets/Nason/eoir-database/resolve/main/eoir.duckdb' AS eoir (READ_ONLY)")
-dbGetQuery(con, "SELECT court_name, CASE_TYPE FROM eoir.v_proceedings_full LIMIT 5")
-dbDisconnect(con, shutdown = TRUE)
-```
-
-DuckDB uses HTTP range requests; queries run on your machine and may need substantial memory or download data. A `LIMIT` does not guarantee a small scan.
-
-
-### November 16, 2026 — September 2026 source refresh
-
-This release contains **174,560,256 stored rows across 98 source tables**, plus three views and internal metadata tables. It uses the September 2026 EOIR archive dated October 1. Relative to the prior release, all 97 existing source tables remain and the publisher’s 1,051-row `eoirdb_schema` reference is also retained. The database is 4,725,420,032 bytes, SHA-256 `b86bfdbca2867d5859ba625f76bb51e90218b47a78676712168c4c0fea856634`.
-
-The independent streaming audit reconciled all 98 CSV members. Ninety-seven tables exactly match their nonempty raw record counts. The case source contains **159 records with invalid UTF-8**, which the established importer skips; 12,869,593 case rows are stored from 12,869,752 raw records. The source also has malformed tab-separated records: permissive parsing, padding and typed coercion follow the existing pipeline and do not establish raw-cell equality. No untyped fallback was used. All builder checks passed. These limits matter when interpreting small count differences; the original ZIP is archived with this release so the excluded source records remain available for investigation.
-
-Source hashes, table counts, the source-record reconciliation and baseline comparison are in `releases/2026-11-16` on GitHub and accompanying JSON files on Hugging Face. The complete original ZIP is [source-archive-2026-10-01.zip](https://huggingface.co/datasets/Nason/eoir-database/resolve/main/source-archive-2026-10-01.zip), SHA-256 `a1d0394d31a6b810b81ae91a676adef5d6839ead7ca33c8e3ee38653687a7d2f`. Use the immutable release commit when citing or downloading it.
-
-To replay with Python 3.11+ and the pinned project dependencies in a fresh checkout:
-
-```sh
-python refresh_20261116.py --archive source-archive-2026-10-01.zip
-```
-
-The release script verifies the entire ZIP before parsing, extracts one CSV at a time, preserves the ZIP and refuses to overwrite an existing partial build. It requires 25 GiB free at startup and keeps a 5 GiB extraction reserve, using one DuckDB thread, a 1 GiB buffer pool and at most 1 GiB spill. Engine limits do not cap total process memory. The general `build_database.py` workflow remains available for future source editions.
+- Proceedings (16.5M) vs cases (12.7M): counting proceedings overcounts
+  people ~1.3x. Cap dates to 1950-2035 before computing durations.

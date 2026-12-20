@@ -1,0 +1,19 @@
+{
+  "all_98_csv_members_hashed": true,
+  "source_record_reconciliation": "96 of 97 stored tables exactly match nonempty source record counts; cases differs only by the 157 independently identified invalid UTF-8 records skipped by the existing importer (12,917,132 stored of 12,917,289 raw). The 98th CSV member, Schema_Related/EOIRDB_Schema.csv (1,051 records), is hashed and audited but not loaded by the standard build.",
+  "exceptions": [
+    {
+      "table": "cases",
+      "source_records": 12917289,
+      "stored_records": 12917132,
+      "skipped_invalid_utf8": 157,
+      "accepted_excess_field_records": 113
+    }
+  ],
+  "notes": [
+    "Record-count reconciliation, not raw-cell equality: permissive parsing, padding and typed coercion follow the existing pipeline.",
+    "tbl_Court_Motions.csv: the independent field-count heuristic classifies 9,323,786 of its 9,323,788 records as having more fields than its 41-column header (free-text fields contain embedded tabs); its newline-based record count still matches the stored motions row count exactly, and DuckDB loaded all records. Counting artifact of the heuristic, not a data loss."
+  ],
+  "all_builder_checks_passed": true,
+  "untyped_fallback_tables": []
+}

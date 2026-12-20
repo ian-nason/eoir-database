@@ -1,0 +1,66 @@
+repo: Nason/eoir-database
+file: eoir.duckdb
+pretty_name: EOIR Immigration Court Database
+license: other
+license_name: public-domain
+license_link: https://www.justice.gov/eoir/foia-library
+tags: [immigration, eoir, immigration-court, foia, duckdb, legal, policy, government-data]
+size_category: 100M<n<1B
+alias: eoir
+table_columns: [description, row_count, column_count]
+intro: |
+  Explore U.S. immigration court cases, proceedings, hearings, charges,
+  applications for relief, representation and appeals from the Executive
+  Office for Immigration Review (EOIR) public Freedom of Information Act
+  (FOIA) records. The hosted DuckDB database supports analysis of court
+  workloads, case timelines and recorded outcomes without first rebuilding
+  the source files.
+
+  This release is built from the DOJ EOIR case-data archive dated
+  November 1, 2026 (ZIP Last-Modified 2026-11-02, retrieved 2026-12-20).
+  Tables describe different units: a case can have several proceedings,
+  hearings and applications. Choose that unit before counting records. The
+  documented plausible proceeding filing-date range is 1990-2026, with
+  incomplete early coverage; it is not a claim of a complete historical
+  census.
+
+  For outcome analysis, distinguish completed from pending proceedings and
+  inspect missing decision codes. Birth dates are redacted at source
+  (`cases.C_BIRTHDATE` is 100% NULL), and some dates require validity
+  checks: cap dates to 1950-2035 before computing durations. About 44% of
+  proceedings have no usable decision code once blanks are counted. Use the
+  prepared `v_proceedings_full` view to avoid duplicate decision-lookup
+  keys.
+quick_start_sql: |
+  -- Recorded removal proceedings by court (proceeding records, not people)
+  SELECT court_name, COUNT(*) AS proceeding_records
+  FROM eoir.v_proceedings_full
+  WHERE CASE_TYPE = 'RMV'
+  GROUP BY court_name
+  ORDER BY proceeding_records DESC
+  LIMIT 10;
+footer: |
+  ## Keys and joins
+
+  - **`IDNCASE`** — primary case identifier; links `cases`, `proceedings`, `representatives`, `schedule`, `bonds`.
+  - **`IDNPROCEEDING`** — proceeding identifier within a case; links `proceedings` to `charges`, `applications`, `schedule`.
+  - **`BASE_CITY_CODE`** — immigration court code; join to `lu_base_city`.
+  - **`IJ_CODE`** / **`JUDGE_CODE`** — judge code; join to `lu_judge`.
+  - **`NAT`** / **`NAT_CODE`** — nationality code; join to `lu_nationality`.
+  - **`DEC_CODE`** x **`CASE_TYPE`** — decision code (compound key); join to `lu_court_decision` (has duplicate keys — prefer `v_proceedings_full`).
+  - **`CHARGE`** — charge code; join to `lu_charges` on `strCode`.
+  - **`LANG`** — language code; join to `lu_language` on `strCode`.
+
+  Prepared views: `v_proceedings_full` (proceedings with decoded court,
+  judge, nationality and decision), `v_first_hearing` (one row per case with
+  first hearing date and timeline metrics), `v_case_summary` (one row per
+  case with demographics, representation and outcome). The `_metadata` and
+  `_columns` tables document every table and column.
+
+  ## Source and license
+
+  [EOIR FOIA Library](https://www.justice.gov/eoir/foia-library-0) — updated
+  monthly by the Executive Office for Immigration Review (U.S. Department of
+  Justice). Underlying data: public domain (U.S. government work). Build
+  code: MIT. Full source code, build instructions, release evidence and
+  example analyses: [github.com/ian-nason/eoir-database](https://github.com/ian-nason/eoir-database).

@@ -1,0 +1,168 @@
+============================================================
+EOIR Database Builder
+============================================================
+
+[1/8] Download & extract
+  Downloading from https://fileshare.eoir.justice.gov/EOIR%20Case%20Data.zip
+  (This is ~4 GB, may take a while)
+  Downloaded 4.3 GB to data/raw/EOIR_Case_Data.zip
+  (This may take several minutes for ~15-20 GB of data)
+  Extracted 103 files via zipfile
+
+[2/8] Discovering files
+  Found 19 core tables, 78 lookup tables
+
+[3/8] Loading lookup tables
+  lu_3_mbr_referred_reason                7 rows  (0.0s)
+  lu_adjournment                        124 rows  (0.0s)
+  lu_alien_nat                          256 rows  (0.0s)
+  lu_allegation_stmt                      3 rows  (0.0s)
+  lu_app_decision                        14 rows  (0.0s)
+  lu_appeal_issues                      248 rows  (0.0s)
+  lu_appeal_type                         19 rows  (0.0s)
+  lu_application                         40 rows  (0.0s)
+  lu_bar_code_type                      141 rows  (0.0s)
+  lu_base_city                           97 rows  (0.0s)
+  lu_bia                                906 rows  (0.0s)
+  lu_bia_decision                        55 rows  (0.0s)
+  lu_biacluster                         244 rows  (0.0s)
+  lu_biadecision_type                     5 rows  (0.0s)
+  lu_board_motions                       18 rows  (0.0s)
+  lu_br_deduct_codes                     15 rows  (0.0s)
+  lu_cal_type                            29 rows  (0.0s)
+  lu_callup_reasons                      30 rows  (0.0s)
+  lu_case_identifier                    122 rows  (0.0s)
+  lu_case_priority                        6 rows  (0.0s)
+  lu_case_type                           13 rows  (0.0s)
+  lu_category                             7 rows  (0.0s)
+  lu_charges                            252 rows  (0.0s)
+  lu_claimed_issue                        4 rows  (0.0s)
+  lu_comment_type_board                   9 rows  (0.0s)
+  lu_components                           4 rows  (0.0s)
+  lu_consulted_with                       5 rows  (0.0s)
+  lu_contact_change                       9 rows  (0.0s)
+  lu_country                            254 rows  (0.0s)
+  lu_court_decision                     217 rows  (0.0s)
+  lu_custody_status                       3 rows  (0.0s)
+  lu_dddecision_types                    23 rows  (0.0s)
+  lu_dec_code                            12 rows  (0.0s)
+  lu_district_location                  290 rows  (0.0s)
+  lu_fed_court_decision                   4 rows  (0.0s)
+  lu_fed_court_remand_to                  2 rows  (0.0s)
+  lu_fee_status                           5 rows  (0.0s)
+  lu_fee_type                             3 rows  (0.0s)
+  lu_filed_by                             9 rows  (0.0s)
+  lu_filing_method                        4 rows  (0.0s)
+  lu_filing_method_party                 10 rows  (0.0s)
+  lu_final_disposition                    4 rows  (0.0s)
+  lu_hearing_location                 1,387 rows  (0.0s)
+  lu_hold_reason                         37 rows  (0.0s)
+  lu_holidays                           613 rows  (0.0s)
+  lu_in_tr_pr                            94 rows  (0.0s)
+  lu_in_tr_pr_agenda                      5 rows  (0.0s)
+  lu_in_tr_pr_lang_group                  2 rows  (0.0s)
+  lu_inmate                           4,851 rows  (0.0s)
+  lu_inmate_housing                   4,752 rows  (0.0s)
+  lu_ins_clock_entry_status               8 rows  (0.0s)
+  lu_insaddress                       1,470 rows  (0.0s)
+  lu_insloc                           1,020 rows  (0.0s)
+  lu_insoffice                           75 rows  (0.0s)
+  lu_insta                            9,744 rows  (0.0s)
+  lu_intr_pr_lang                        14 rows  (0.0s)
+  lu_judge                            1,881 rows  (0.0s)
+  lu_judge_base_city                 13,027 rows  (0.1s)
+  lu_juvenile                             6 rows  (0.0s)
+  lu_language                           747 rows  (0.0s)
+  lu_motion_type                         72 rows  (0.0s)
+  lu_nationality                        251 rows  (0.0s)
+  lu_notice                             598 rows  (0.0s)
+  lu_oaresponse                           4 rows  (0.0s)
+  lu_office_location                    266 rows  (0.0s)
+  lu_panels                              20 rows  (0.0s)
+  lu_priority                            16 rows  (0.0s)
+  lu_region                               2 rows  (0.0s)
+  lu_responsible_party                3,381 rows  (0.0s)
+  lu_schedule_type                       36 rows  (0.0s)
+  lu_service_method                       6 rows  (0.0s)
+  lu_sex                                  2 rows  (0.0s)
+  lu_special_issue                       43 rows  (0.0s)
+  lu_state                               59 rows  (0.0s)
+  lu_teams                               37 rows  (0.0s)
+  lu_torture_conv_id                      8 rows  (0.0s)
+  lu_transcribers                        14 rows  (0.0s)
+  lu_vote                                 7 rows  (0.0s)
+
+[4/8] Loading core tables
+  Building case_identifiers from A_TblCaseIdentifier.csv ...    2,712,741 rows  (0.3s)
+  Building juvenile_history from tbl_JuvenileHistory.csv ...    3,189,164 rows  (0.5s)
+  Building lead_rider from tbl_Lead_Rider.csv ...    2,688,803 rows  (2.7s)
+  Building case_priority_history from tbl_CasePriorityHistory.csv ...      151,293 rows  (7.3s)
+  Building attorneys from tbl_EOIR_Attorney.csv ...      413,071 rows  (0.4s)
+  Building custody_history from tbl_CustodyHistory.csv ...   10,338,874 rows  (1.2s)
+  Building appeals from tblAppeal.csv ...    1,599,713 rows  (2.2s)
+  Building pro_bono from tblProBono.csv ...       68,736 rows  (0.7s)
+  Building cases from A_TblCase.csv ...   12,917,132 rows  (17.6s)
+  Building applications from tbl_Court_Appln.csv ...   16,550,333 rows  (5.1s)
+  Building bonds from D_TblAssociatedBond.csv ...    1,664,943 rows  (3.2s)
+  Building motions from tbl_Court_Motions.csv ...    9,323,788 rows  (11.7s)
+  Building charges from B_TblProceedCharges.csv ...   19,360,286 rows  (3.4s)
+  Building proceedings from B_TblProceeding.csv ...   16,977,771 rows  (23.3s)
+  Building representatives from tbl_RepsAssigned.csv ...   27,312,598 rows  (12.4s)
+  Building schedule from tbl_schedule.csv ...   48,896,352 rows  (59.8s)
+  Building appeal2 from tblAppeal2.csv ...    1,294,454 rows  (0.2s)
+  Building appeal_fed_courts from tblAppealFedCourts.csv ...      184,372 rows  (0.2s)
+  Building three_mbr_referrals from tblThreeMbrReferrals.csv ...       85,206 rows  (0.1s)
+
+[5/8] Creating views
+  Created view: v_proceedings_full
+  Created view: v_first_hearing
+  Created view: v_case_summary
+
+[6/8] Building metadata
+  97 tables cataloged in _metadata
+
+[7/8] Building _columns data dictionary
+  1105 columns cataloged in _columns
+
+[8/8] Exporting DICTIONARY.md
+  Exported to /home/inason/datapond-scratch/run-20261220-fable/eoir-refresh/DICTIONARY.md
+
+============================================================
+SANITY CHECKS
+============================================================
+
+  Tables created: 99
+  Views created:  3
+  Total rows:     175,777,707
+
+  Proceedings by year (last 5):
+    2029:          1
+    2026:    537,203
+    2025:    534,774
+    2024:  1,728,341
+    2023:  2,425,135
+
+  Top 5 courts by case volume:
+    IMMIGRATION COURT               1,077,883
+    IMMIGRATION COURT               1,069,001
+    WEST LOS ANGELES IMMIGRATION COURT    813,155
+    IMMIGRATION COURT                 653,440
+    IMMIGRATION COURT                 561,753
+
+  Database size:  4,853 MB (4.7 GB)
+
+  Audit regression checks:
+    [PASS] charge lookup coverage >= 99.9%  (100.00%)
+    [PASS] cases.LANG lookup coverage >= 99%  (100.00%)
+    [PASS] no NUL bytes in proceedings.DEC_CODE  (0 rows)
+    [PASS] no padded values in charges.CHARGE  (0 rows)
+    [PASS] no tables loaded without type casting
+    [PASS] cases is non-empty  (12,917,132 rows)
+    [PASS] proceedings is non-empty  (16,977,771 rows)
+    [PASS] charges is non-empty  (19,360,286 rows)
+    [PASS] schedule is non-empty  (48,896,352 rows)
+
+  Audit checks: 0 failure(s)
+
+Done in 11m 22s
+Database: /home/inason/datapond-scratch/run-20261220-fable/eoir-refresh/eoir.duckdb
