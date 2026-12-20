@@ -15,6 +15,7 @@ Usage:
 """
 
 import argparse
+import hashlib
 import os
 import re
 import subprocess
@@ -453,33 +454,143 @@ def download_zip(dest_dir: Path, extract_dir: Path | None = None) -> Path:
     return dest
 
 
+EXTRACTION_MANIFEST_NAME = ".extraction_manifest.json"
+
+
+def _extraction_manifest_path(dest_dir: Path) -> Path:
+    return dest_dir / EXTRACTION_MANIFEST_NAME
+
+
+def zip_identity(zip_path: Path) -> dict:
+    """Content identity of an archive: SHA-256 of its bytes plus its size."""
+    h = hashlib.sha256()
+    size = 0
+    with open(zip_path, "rb") as f:
+        while chunk := f.read(8 * 1024 * 1024):
+            h.update(chunk)
+            size += len(chunk)
+    return {"sha256": h.hexdigest(), "size": size}
+
+
+def validate_member_name(name: str) -> None:
+    """Reject zip member names that could escape the extraction directory."""
+    norm = name.replace("\\", "/")
+    if norm.startswith("/") or re.match(r"^[A-Za-z]:", norm):
+        raise ValueError(f"zip member has an absolute path: {name!r}")
+    if ".." in norm.split("/"):
+        raise ValueError(f"zip member has a path-traversal component: {name!r}")
+    if "\x00" in norm:
+        raise ValueError(f"zip member name contains a NUL byte: {name!r}")
+
+
+def _zip_member_records(zip_path: Path) -> Optional[list[dict]]:
+    """Member name/size/CRC records from the zip's central directory.
+
+    Returns None when the central directory cannot be read (the EOIR zip
+    sometimes trips Python's zipfile; the unzip fallback handles those).
+    Raises ValueError on unsafe member names — that is never recoverable.
+    """
+    try:
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            infos = zf.infolist()
+    except Exception as e:
+        print(f"  Could not read zip central directory via zipfile ({e})")
+        return None
+    for info in infos:
+        validate_member_name(info.filename)
+    return [
+        {"name": i.filename, "size": i.file_size, "crc": i.CRC}
+        for i in infos
+    ]
+
+
+def extraction_is_current(dest_dir: Path, identity: dict) -> bool:
+    """True only when a complete extraction of exactly this archive exists.
+
+    Requires the manifest written at the end of a successful extraction to
+    match the archive's SHA-256 and size, and every recorded member to still
+    exist on disk with its recorded size. A missing or unreadable manifest
+    (e.g. an interrupted previous run) or any mismatch means no reuse.
+    """
+    try:
+        manifest = json.loads(_extraction_manifest_path(dest_dir).read_text())
+    except (OSError, ValueError):
+        return False
+    if manifest.get("zip_sha256") != identity["sha256"]:
+        return False
+    if manifest.get("zip_size") != identity["size"]:
+        return False
+    members = manifest.get("members")
+    if members is None:
+        # Extraction happened via the unzip fallback without a readable
+        # central directory; require the expected tree to be present.
+        return bool(find_subdir(dest_dir, "Data") and find_subdir(dest_dir, "Lookup"))
+    for m in members:
+        if m["name"].endswith("/"):
+            continue
+        p = dest_dir / m["name"]
+        if not p.is_file() or p.stat().st_size != m["size"]:
+            return False
+    return True
+
+
+def _clear_previous_extraction(dest_dir: Path) -> None:
+    """Remove any earlier extraction so old and new editions cannot mix."""
+    _extraction_manifest_path(dest_dir).unlink(missing_ok=True)
+    for sub in ("Data", "Lookup"):
+        old = find_subdir(dest_dir, sub)
+        if old:
+            print(f"  Removing stale extraction: {old}")
+            shutil.rmtree(old, ignore_errors=True)
+
+
 def extract_zip(zip_path: Path, dest_dir: Path) -> Path:
     """
-    Extract the EOIR zip file.
+    Extract the EOIR zip file, binding the extraction to the archive identity.
+
+    An existing extraction is reused only when the manifest written by a
+    previous successful run records exactly this archive's SHA-256/size and
+    all recorded members are present (see extraction_is_current). Otherwise
+    the old extraction is removed and the archive is extracted fresh; the
+    manifest is written last, atomically, so an interrupted run never looks
+    complete. A different zip therefore never silently reuses an older
+    extraction (the December 2026 stale-input fix).
 
     The EOIR zip doesn't extract properly with some tools. Try Python's
     zipfile first, fall back to subprocess unzip.
     """
     dest_dir.mkdir(parents=True, exist_ok=True)
 
-    # Check if already extracted — look for Data/ or Lookup/ dirs
-    data_dir = find_subdir(dest_dir, "Data")
-    lookup_dir = find_subdir(dest_dir, "Lookup")
-    if data_dir and lookup_dir:
-        print(f"  Already extracted in {dest_dir}")
+    identity = zip_identity(zip_path)
+    if extraction_is_current(dest_dir, identity):
+        print(
+            f"  Already extracted in {dest_dir} "
+            f"(manifest matches {zip_path.name}, sha256 {identity['sha256'][:12]}…)"
+        )
         return dest_dir
+
+    # Anything already there is from another archive or an incomplete run.
+    _clear_previous_extraction(dest_dir)
 
     print(f"  Extracting {zip_path.name} to {dest_dir}")
     print("  (This may take several minutes for ~15-20 GB of data)")
 
-    try:
-        with zipfile.ZipFile(zip_path, "r") as zf:
-            members = zf.namelist()
-            for member in tqdm(members, desc="  Extracting", unit="files"):
-                zf.extract(member, dest_dir)
-        print(f"  Extracted {len(members)} files via zipfile")
-    except (zipfile.BadZipFile, Exception) as e:
-        print(f"  Python zipfile failed ({e}), falling back to unzip command")
+    # Read + validate member names up front (raises on absolute/'..' paths).
+    member_records = _zip_member_records(zip_path)
+
+    extracted_via_zipfile = False
+    if member_records is not None:
+        try:
+            with zipfile.ZipFile(zip_path, "r") as zf:
+                members = zf.namelist()
+                for member in tqdm(members, desc="  Extracting", unit="files"):
+                    zf.extract(member, dest_dir)
+            print(f"  Extracted {len(members)} files via zipfile")
+            extracted_via_zipfile = True
+        except Exception as e:
+            print(f"  Python zipfile failed ({e}), falling back to unzip command")
+
+    if not extracted_via_zipfile:
         result = subprocess.run(
             ["unzip", "-o", str(zip_path), "-d", str(dest_dir)],
             capture_output=True,
@@ -489,6 +600,19 @@ def extract_zip(zip_path: Path, dest_dir: Path) -> Path:
             print(f"  unzip stderr: {result.stderr[:500]}")
             raise RuntimeError(f"Failed to extract zip: {result.stderr[:200]}")
         print("  Extracted via unzip command")
+
+    # Completion marker, written last and atomically: temp file + os.replace.
+    manifest = {
+        "zip_name": zip_path.name,
+        "zip_sha256": identity["sha256"],
+        "zip_size": identity["size"],
+        "members": member_records,
+        "extracted_at": datetime.now().isoformat(),
+    }
+    manifest_path = _extraction_manifest_path(dest_dir)
+    tmp = manifest_path.with_name(manifest_path.name + ".tmp")
+    tmp.write_text(json.dumps(manifest, indent=1))
+    os.replace(tmp, manifest_path)
 
     return dest_dir
 
