@@ -7,20 +7,20 @@ Source: [EOIR FOIA Library](https://www.justice.gov/eoir/foia-library-0)
 Loaded from tblAppeal2.csv
 
 Source file: `tblAppeal2.csv`
-Rows: 1,283,643
+Rows: 1,294,454
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
-| idnProceeding | INTEGER | 9.8% | 130236 |  |
-| idncase | INTEGER | 0.1% | 2068887 |  |
-| idnAppeal | INTEGER | 0.0% | 1 |  |
+| idnProceeding | INTEGER | 9.7% | 1697764 |  |
+| idncase | INTEGER | 0.1% | 8894251 |  |
+| idnAppeal | INTEGER | 0.0% | 5349022 |  |
 
 ## appeal_fed_courts
 
 Loaded from tblAppealFedCourts.csv
 
 Source file: `tblAppealFedCourts.csv`
-Rows: 183,628
+Rows: 184,372
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -34,136 +34,136 @@ Rows: 183,628
 Appeals to Board of Immigration Appeals
 
 Source file: `tblAppeal.csv`
-Rows: 1,585,540
+Rows: 1,599,713
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
 | strProbono | VARCHAR | 99.8% | Y |  |
-| strCustody | VARCHAR | 15.5% | R |  |
+| strCustody | VARCHAR | 15.4% | D |  |
 | strProceedingIHP | VARCHAR | 98.0% | S |  |
-| strNat | VARCHAR | 8.5% | MX |  |
-| strLang | VARCHAR | 8.7% | ENG |  |
-| strCaseType | VARCHAR | 2.9% | RMV |  |
-| strBIADecisionType | VARCHAR | 20.6% | R |  |
-| strBIADecision | VARCHAR | 19.0% | MBD |  |
-| datBIADecision | DATE | 19.0% | 2018-08-09 |  |
-| datAttorneyE27 | DATE | 30.2% | 2018-03-16 |  |
+| strNat | VARCHAR | 8.5% | GT |  |
+| strLang | VARCHAR | 8.6% | SP |  |
+| strCaseType | VARCHAR | 2.8% | DEP |  |
+| strBIADecisionType | VARCHAR | 21.1% | P |  |
+| strBIADecision | VARCHAR | 19.5% | DIS |  |
+| datBIADecision | DATE | 19.5% | 2005-10-25 |  |
+| datAttorneyE27 | DATE | 30.1% | 2005-09-15 |  |
 | strFiledBy | VARCHAR | 0.0% | A |  |
-| datAppealFiled | DATE | 0.0% | 2018-03-15 |  |
-| strAppealType | VARCHAR | 0.0% | Bond Appeal |  |
+| datAppealFiled | DATE | 0.0% | 2005-09-16 |  |
+| strAppealType | VARCHAR | 0.0% | Circuit Court Remand |  |
 | strAppealCategory | VARCHAR | 0.0% | IJ |  |
-| idnProceeding | INTEGER | 8.5% | 7816197 |  |
-| idncase | INTEGER | 0.1% | 8310833 |  |
-| idnAppeal | INTEGER | 0.0% | 5173725 |  |
+| idnProceeding | INTEGER | 8.4% | 1632157 |  |
+| idncase | INTEGER | 0.1% | 3339565 |  |
+| idnAppeal | INTEGER | 0.0% | 5387520 |  |
 
 ## applications
 
 Applications for relief (asylum, cancellation, etc.)
 
 Source file: `tbl_Court_Appln.csv`
-Rows: 16,460,394
+Rows: 16,550,333
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
-| APPL_DEC | VARCHAR | 35.8% | D |  |
-| APPL_RECD_DATE | DATE | 0.0% | 1989-08-31 |  |
+| APPL_DEC | VARCHAR | 35.2% | D |  |
+| APPL_RECD_DATE | DATE | 0.0% | 1993-05-06 |  |
 | APPL_CODE | VARCHAR | 0.0% | ASYL | Joins to lu_application.APPL_CODE |
-| IDNCASE | INTEGER | 0.0% | 2427262 | Primary case ID, joins across all core tables |
-| IDNPROCEEDING | INTEGER | 0.0% | 597160 | Proceeding ID, joins proceedings to charges, schedule, motions |
-| IDNPROCEEDINGAPPLN | INTEGER | 0.0% | 112039 |  |
+| IDNCASE | INTEGER | 0.0% | 2902186 | Primary case ID, joins across all core tables |
+| IDNPROCEEDING | INTEGER | 0.0% | 1215735 | Proceeding ID, joins proceedings to charges, schedule, motions |
+| IDNPROCEEDINGAPPLN | INTEGER | 0.0% | 207680 |  |
 
 ## attorneys
 
 Attorney registry
 
 Source file: `tbl_EOIR_Attorney.csv`
-Rows: 411,877
+Rows: 413,071
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
-| datModifiedOn | DATE | 0.0% | 2024-03-19 |  |
-| datCreatedOn | DATE | 0.0% | 2022-08-26 |  |
-| Source_Flag | VARCHAR | 0.0% | eReg |  |
-| blnAttorneyActive | BOOLEAN | 0.0% | false |  |
-| BaseCityCode | VARCHAR | 33.9% | BIA |  |
-| OldAttorneyID | VARCHAR | 37.3% | 8801 |  |
-| EOIRAttorneyID | VARCHAR | 0.0% | D10A1B8A-732F-44AF-A801-0000371C7F67 |  |
+| datModifiedOn | DATE | 0.0% | 2013-10-08 |  |
+| datCreatedOn | DATE | 0.0% | 1996-07-01 |  |
+| Source_Flag | VARCHAR | 0.0% | Appeal |  |
+| blnAttorneyActive | BOOLEAN | 0.0% | true |  |
+| BaseCityCode | VARCHAR | 34.1% | KAN |  |
+| OldAttorneyID | VARCHAR | 37.5% | 2200640 |  |
+| EOIRAttorneyID | VARCHAR | 0.0% | F48AC678-4C30-E311-AC6D-F4CE46838609 |  |
 
 ## bonds
 
 Bond hearing records and amounts
 
 Source file: `D_TblAssociatedBond.csv`
-Rows: 1,654,849
+Rows: 1,664,943
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
-| DECISION_DUE_DATE | DATE | 99.7% | 2005-02-24 |  |
-| FILING_PARTY | VARCHAR | 26.4% | BD |  |
-| FILING_METHOD | VARCHAR | 28.5% | BD |  |
+| DECISION_DUE_DATE | DATE | 99.7% | 2009-01-26 |  |
+| FILING_PARTY | VARCHAR | 26.2% | A |  |
+| FILING_METHOD | VARCHAR | 28.4% | W |  |
 | BOND_TYPE | VARCHAR | 4.6% | BD |  |
-| E_28_DATE | DATE | 89.8% | 2001-01-04 |  |
-| DATE_APPEAL_DUE | DATE | 8.0% | 1999-03-25 |  |
-| APPEAL_NOT_FILED | VARCHAR | 99.0% | X |  |
-| APPEAL_REVD | VARCHAR | 75.8% | A |  |
-| NEW_BOND | DOUBLE | 52.5% | 10000.0 |  |
-| BOND_HEAR_REQ_DATE | DATE | 0.0% | 2000-12-20 |  |
-| BOND_HEARING_TELEPHONIC | VARCHAR | 91.9% | P |  |
-| INS_TA | VARCHAR | 79.3% | BAC |  |
+| E_28_DATE | DATE | 89.8% | 1997-08-21 |  |
+| DATE_APPEAL_DUE | DATE | 7.9% | 2009-03-02 |  |
+| APPEAL_NOT_FILED | VARCHAR | 99.1% | X |  |
+| APPEAL_REVD | VARCHAR | 75.6% | A |  |
+| NEW_BOND | DOUBLE | 52.2% | 2000.0 |  |
+| BOND_HEAR_REQ_DATE | DATE | 0.0% | 1992-02-19 |  |
+| BOND_HEARING_TELEPHONIC | VARCHAR | 92.0% | P |  |
+| INS_TA | VARCHAR | 79.4% | MAR |  |
 | REL_CON | VARCHAR | 89.6% | N |  |
-| INITIAL_BOND | DOUBLE | 83.5% | 4500.0 |  |
-| COMP_DATE | DATE | 0.4% | 2001-01-26 |  |
+| INITIAL_BOND | DOUBLE | 83.6% | 10000.0 |  |
+| COMP_DATE | DATE | 0.4% | 1992-02-19 |  |
 | DEC | VARCHAR | 0.4% | C |  |
-| IJ_CODE | VARCHAR | 8.5% | GMR | Joins to lu_judge.JUDGE_CODE |
-| HEARING_LOC_CODE | VARCHAR | 0.0% | ATD | Joins to lu_hearing_location.LOC_CODE |
-| BASE_CITY_NAME | VARCHAR | 54.1% | ATLANTA |  |
-| BASE_CITY_CODE | VARCHAR | 0.0% | ATD | Joins to lu_base_city.BASE_CITY_CODE |
-| INPUT_TIME | VARCHAR | 0.0% | 1140 |  |
-| INPUT_DATE | DATE | 0.0% | 2001-01-04 |  |
+| IJ_CODE | VARCHAR | 8.4% | RCP | Joins to lu_judge.JUDGE_CODE |
+| HEARING_LOC_CODE | VARCHAR | 0.0% | SPD | Joins to lu_hearing_location.LOC_CODE |
+| BASE_CITY_NAME | VARCHAR | 54.4% | LOS ANGELES |  |
+| BASE_CITY_CODE | VARCHAR | 0.0% | WLA | Joins to lu_base_city.BASE_CITY_CODE |
+| INPUT_TIME | VARCHAR | 0.0% | 0943 |  |
+| INPUT_DATE | DATE | 0.0% | 1992-02-19 |  |
 | UPDATE_TIME | VARCHAR | 0.0% | 0002 |  |
-| UPDATE_DATE | DATE | 0.0% | 2019-10-11 |  |
+| UPDATE_DATE | DATE | 0.0% | 2024-04-20 |  |
 | SUB_GENERATION | VARCHAR | 0.0% | 99 |  |
 | GENERATION | VARCHAR | 0.0% | 99 |  |
 | REC_TYPE | VARCHAR | 0.0% | B |  |
-| OSC_DATE | DATE | 7.0% | 1900-01-01 |  |
-| IDNCASE | INTEGER | 0.0% | 2047244 | Primary case ID, joins across all core tables |
-| IDNPROCEEDING | INTEGER | 0.0% | 5 | Proceeding ID, joins proceedings to charges, schedule, motions |
-| IDNASSOCBOND | INTEGER | 0.0% | 2 |  |
+| OSC_DATE | DATE | 7.0% | 1992-02-13 |  |
+| IDNCASE | INTEGER | 0.0% | 2718880 | Primary case ID, joins across all core tables |
+| IDNPROCEEDING | INTEGER | 0.0% | 978712 | Proceeding ID, joins proceedings to charges, schedule, motions |
+| IDNASSOCBOND | INTEGER | 0.0% | 101932 |  |
 
 ## case_identifiers
 
 Case ID cross-references
 
 Source file: `A_TblCaseIdentifier.csv`
-Rows: 2,669,114
+Rows: 2,712,741
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
-| CASE_ID | VARCHAR | 0.0% | SR |  |
-| IDNCASE | INTEGER | 0.0% | 5716149 | Primary case ID, joins across all core tables |
-| IDNCASEID | INTEGER | 0.0% | 198607 |  |
+| CASE_ID | VARCHAR | 0.0% | DD |  |
+| IDNCASE | INTEGER | 0.0% | 11038460 | Primary case ID, joins across all core tables |
+| IDNCASEID | INTEGER | 0.0% | 1549195 |  |
 
 ## case_priority_history
 
 Priority code changes
 
 Source file: `tbl_CasePriorityHistory.csv`
-Rows: 151,250
+Rows: 151,293
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
-| DATMODIFIEDON | DATE | 0.0% | 2014-08-06 |  |
-| DATCREATEDON | DATE | 0.0% | 2014-08-06 |  |
-| idnCase | INTEGER | 0.0% | 7482576 |  |
+| DATMODIFIEDON | DATE | 0.0% | 2023-02-01 |  |
+| DATCREATEDON | DATE | 0.0% | 2023-02-01 |  |
+| idnCase | INTEGER | 0.0% | 8136414 |  |
 | casePriority_code | VARCHAR | 0.0% | N/A |  |
-| idnCasePriHistory | INTEGER | 0.0% | 103 |  |
+| idnCasePriHistory | INTEGER | 0.0% | 285534 |  |
 
 ## cases
 
 Case-level demographics, custody, dates, attorney info
 
 Source file: `A_TblCase.csv`
-Rows: 12,869,593
+Rows: 12,917,132
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -173,50 +173,50 @@ Rows: 12,869,593
 | DETENTION_LOCATION | VARCHAR | 100.0% | VIC- CORRECTIONAL INSTITUTION |  |
 | DETENTION_DATE | DATE | 100.0% |  |  |
 | LPR | BOOLEAN | 91.7% | false |  |
-| DATE_RELEASED | DATE | 92.4% | 2005-05-11 |  |
-| DATE_DETAINED | DATE | 81.1% | 2024-06-24 |  |
-| Sex | VARCHAR | 44.9% | M |  |
+| DATE_RELEASED | DATE | 92.4% | 2013-05-22 |  |
+| DATE_DETAINED | DATE | 81.1% | 2012-05-19 |  |
+| Sex | VARCHAR | 44.7% | M |  |
 | ZBOND_MRG_FLAG | VARCHAR | 100.0% | Y |  |
-| ADDRESS_CHANGEDON | DATE | 61.9% | 2024-10-16 |  |
+| ADDRESS_CHANGEDON | DATE | 61.8% | 2005-06-03 |  |
 | UPDATED_STATE | VARCHAR | 99.9% | FL |  |
 | C_RELEASE_DATE | DATE | 99.2% | 2009-08-14 |  |
 | C_BIRTHDATE | DATE | 100.0% | 2024-05-31 |  |
 | C_ASY_TYPE | VARCHAR | 59.9% | I |  |
-| DATE_OF_ENTRY | DATE | 38.7% | 2019-08-18 |  |
+| DATE_OF_ENTRY | DATE | 38.8% | 2004-08-01 |  |
 | INMATE_HOUSING | VARCHAR | 98.1% | LIV |  |
-| RELEASE_YEAR | VARCHAR | 79.1% | 0000 |  |
-| RELEASE_MONTH | VARCHAR | 79.1% | 00 |  |
-| CORRECTIONAL_FAC | VARCHAR | 97.8% | S |  |
-| UP_BOND_RSN | VARCHAR | 100.0% | 09 |  |
-| UP_BOND_DATE | DATE | 100.0% | 1999-09-09 |  |
-| LATEST_CAL_TYPE | VARCHAR | 19.9% | M |  |
-| LATEST_TIME | VARCHAR | 19.4% | 0830 |  |
-| LATEST_HEARING | DATE | 19.4% | 2024-07-24 |  |
-| UPDATE_SITE | VARCHAR | 1.0% | SDC |  |
-| CASE_TYPE | VARCHAR | 0.0% | CFR | Joins to lu_case_type.CASE_TYPE_CODE |
-| ATTY_NBR | VARCHAR | 39.0% | 0 |  |
-| E_28_DATE | DATE | 58.4% | 2025-04-04 |  |
-| SITE_TYPE | VARCHAR | 50.6% | M |  |
+| RELEASE_YEAR | VARCHAR | 79.2% | 0000 |  |
+| RELEASE_MONTH | VARCHAR | 79.2% | 00 |  |
+| CORRECTIONAL_FAC | VARCHAR | 97.8% | M |  |
+| UP_BOND_RSN | VARCHAR | 100.0% | AB |  |
+| UP_BOND_DATE | DATE | 100.0% | 2023-04-24 |  |
+| LATEST_CAL_TYPE | VARCHAR | 20.1% | M |  |
+| LATEST_TIME | VARCHAR | 19.6% | 0200 |  |
+| LATEST_HEARING | DATE | 19.6% | 2005-04-21 |  |
+| UPDATE_SITE | VARCHAR | 1.0% | TUC |  |
+| CASE_TYPE | VARCHAR | 0.0% | RMV | Joins to lu_case_type.CASE_TYPE_CODE |
+| ATTY_NBR | VARCHAR | 38.8% | 00 |  |
+| E_28_DATE | DATE | 58.2% | 2005-11-04 |  |
+| SITE_TYPE | VARCHAR | 50.4% | M |  |
 | CUSTODY | VARCHAR | 1.0% | D | Joins to lu_custody_status.CUSTODY_CODE |
 | LANG | VARCHAR | 1.2% | SP | Joins to lu_language.LANG_CODE |
-| NAT | VARCHAR | 1.0% | BL | Joins to lu_nationality.NAT_CODE |
+| NAT | VARCHAR | 1.0% | MX | Joins to lu_nationality.NAT_CODE |
 | UPDATED_CITY | VARCHAR | 99.9% | MIAMI |  |
 | UPDATED_ZIPCODE | VARCHAR | 99.9% | 33194 |  |
-| ALIEN_ZIPCODE | VARCHAR | 1.5% | 31537 |  |
-| ALIEN_STATE | VARCHAR | 3.0% | GA |  |
-| ALIEN_CITY | VARCHAR | 3.0% | Folkston |  |
-| IDNCASE | INTEGER | 0.0% | 14258892 | Primary case ID, joins across all core tables |
+| ALIEN_ZIPCODE | VARCHAR | 1.5% | 85706 |  |
+| ALIEN_STATE | VARCHAR | 3.0% | AZ |  |
+| ALIEN_CITY | VARCHAR | 3.0% | TUCSON |  |
+| IDNCASE | INTEGER | 0.0% | 5204149 | Primary case ID, joins across all core tables |
 
 ## charges
 
 Individual charges per proceeding
 
 Source file: `B_TblProceedCharges.csv`
-Rows: 19,270,794
+Rows: 19,360,286
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
-| CHG_STATUS | VARCHAR | 16.1% | O |  |
+| CHG_STATUS | VARCHAR | 15.7% | O |  |
 | CHARGE | VARCHAR | 0.0% | 212a20 |  |
 | IDNPROCEEDING | INTEGER | 0.0% | 1 | Proceeding ID, joins proceedings to charges, schedule, motions |
 | IDNCASE | INTEGER | 0.0% | 2047228 | Primary case ID, joins across all core tables |
@@ -227,7 +227,7 @@ Rows: 19,270,794
 Custody status change records
 
 Source file: `tbl_CustodyHistory.csv`
-Rows: 10,279,713
+Rows: 10,338,874
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -237,56 +237,42 @@ Rows: 10,279,713
 | IDNCASE | INTEGER | 0.0% | 2433318 | Primary case ID, joins across all core tables |
 | IDNCUSTODY | INTEGER | 0.0% | 29 |  |
 
-## eoirdb_schema
-
-Loaded from EOIRDB_Schema.csv
-
-Source file: `EOIRDB_Schema.csv`
-Rows: 1,051
-
-| Column | Type | Nulls | Example | Join |
-|--------|------|-------|---------|------|
-| Constraints  (PK/NULL) | VARCHAR | 0.0% | NO |  |
-| name | VARCHAR | 0.0% | int |  |
-| field_name | VARCHAR | 0.0% | IDNCASE |  |
-| table_name | VARCHAR | 0.0% | A_TblCase |  |
-
 ## juvenile_history
 
 Juvenile designation records
 
 Source file: `tbl_JuvenileHistory.csv`
-Rows: 3,183,371
+Rows: 3,189,164
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
-| DATMODIFIEDON | DATE | 62.3% | 2014-09-08 |  |
-| DATCREATEDON | DATE | 1.2% | 2014-09-06 |  |
-| idnJuvenile | INTEGER | 0.0% | 1 |  |
-| idnProceeding | INTEGER | 0.0% | 3200129 |  |
-| idnCase | INTEGER | 0.0% | 2046990 |  |
-| idnJuvenileHistory | INTEGER | 0.0% | 5 |  |
+| DATMODIFIEDON | DATE | 62.3% | 2015-05-22 |  |
+| DATCREATEDON | DATE | 1.2% | 2015-05-22 |  |
+| idnJuvenile | INTEGER | 0.0% | 4 |  |
+| idnProceeding | INTEGER | 0.0% | 7395021 |  |
+| idnCase | INTEGER | 0.0% | 7678918 |  |
+| idnJuvenileHistory | INTEGER | 0.0% | 311296 |  |
 
 ## lead_rider
 
 Lead/rider case relationships
 
 Source file: `tbl_Lead_Rider.csv`
-Rows: 2,678,697
+Rows: 2,688,803
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
 | blnActive | BOOLEAN | 0.0% | true |  |
-| idnRiderProceedingEnd | INTEGER | 88.1% | 113050 |  |
-| idnRiderProceedingStart | INTEGER | 0.0% | 3200072 |  |
-| idnLeadProceedingEnd | INTEGER | 88.1% | 1169257 |  |
-| idnLeadProceedingStart | INTEGER | 0.0% | 3200073 |  |
-| datSeveredOn | DATE | 88.1% | 2011-02-03 |  |
-| datModifiedOn | DATE | 0.0% | 2011-01-15 |  |
+| idnRiderProceedingEnd | INTEGER | 87.9% | 2520337 |  |
+| idnRiderProceedingStart | INTEGER | 0.0% | 10189414 |  |
+| idnLeadProceedingEnd | INTEGER | 87.9% | 7015723 |  |
+| idnLeadProceedingStart | INTEGER | 0.0% | 10189408 |  |
+| datSeveredOn | DATE | 87.9% | 2023-07-19 |  |
+| datModifiedOn | DATE | 0.0% | 2017-11-08 |  |
 | datCreatedOn | DATE | 0.0% | 2011-01-15 |  |
-| idnRiderCase | INTEGER | 0.0% | 2046938 |  |
-| idnLeadCase | INTEGER | 0.0% | 2046939 |  |
-| idnLeadRider | INTEGER | 0.0% | 1 |  |
+| idnRiderCase | INTEGER | 0.0% | 4060691 |  |
+| idnLeadCase | INTEGER | 0.0% | 3548641 |  |
+| idnLeadRider | INTEGER | 0.0% | 254203 |  |
 
 ## lu_3_mbr_referred_reason
 
@@ -559,13 +545,13 @@ Rows: 97
 Loaded from tblLookupBIA.csv
 
 Source file: `tblLookupBIA.csv`
-Rows: 895
+Rows: 906
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
 | blnSLStatus | BOOLEAN | 0.0% | true |  |
-| strPanel | VARCHAR | 11.4% | 0 |  |
-| strTeam | VARCHAR | 8.3% | w |  |
+| strPanel | VARCHAR | 11.3% | 0 |  |
+| strTeam | VARCHAR | 8.2% | w |  |
 | datModifiedOn | DATE | 0.1% | 2021-10-02 |  |
 | datCreatedOn | DATE | 0.0% | 2019-06-20 |  |
 | blnActive | BOOLEAN | 0.0% | false |  |
@@ -949,7 +935,7 @@ Rows: 12
 Loaded from tblLookupDistrictLocation.csv
 
 Source file: `tblLookupDistrictLocation.csv`
-Rows: 289
+Rows: 290
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -1094,7 +1080,7 @@ Rows: 4
 Hearing location codes
 
 Source file: `tblLookupHloc.csv`
-Rows: 1,381
+Rows: 1,387
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -1111,9 +1097,9 @@ Rows: 1,381
 | ROPLoc | VARCHAR | 0.0% | TAC |  |
 | blnActive | BOOLEAN | 0.0% | true |  |
 | datModifiedOn | DATE | 0.0% | 2025-01-16 |  |
-| datCreatedOn | DATE | 19.6% | 2024-11-07 |  |
+| datCreatedOn | DATE | 19.5% | 2024-11-07 |  |
 | Hear_Active_Flg | VARCHAR | 0.0% | Y |  |
-| Hear_Det_Type | VARCHAR | 77.7% | F |  |
+| Hear_Det_Type | VARCHAR | 77.8% | F |  |
 | Hear_Trans_COV_City | VARCHAR | 0.7% | CAF |  |
 | Hear_Admin_Hear_Loc | VARCHAR | 0.0% | TAC |  |
 | HEARING_BASE_CITY | VARCHAR | 0.0% | TAC |  |
@@ -1223,7 +1209,7 @@ Rows: 2
 Loaded from tblLookupInmate.csv
 
 Source file: `tblLookupInmate.csv`
-Rows: 4,850
+Rows: 4,851
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -1278,7 +1264,7 @@ Rows: 8
 Loaded from tblLookUpINSAddress.csv
 
 Source file: `tblLookUpINSAddress.csv`
-Rows: 1,469
+Rows: 1,470
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -1315,12 +1301,12 @@ Rows: 1,020
 Loaded from tblINSoffice.csv
 
 Source file: `tblINSoffice.csv`
-Rows: 74
+Rows: 75
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
 | blnActive | BOOLEAN | 0.0% | false |  |
-| datModifiedOn | DATE | 9.5% | 2004-10-25 |  |
+| datModifiedOn | DATE | 9.3% | 2004-10-25 |  |
 | datCreatedOn | DATE | 0.0% | 2004-10-12 |  |
 | strDescription | VARCHAR | 0.0% | TESTTEST |  |
 | strCode | VARCHAR | 0.0% | AAA |  |
@@ -1331,7 +1317,7 @@ Rows: 74
 Loaded from tblLookupINSTA.csv
 
 Source file: `tblLookupINSTA.csv`
-Rows: 9,671
+Rows: 9,744
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -1362,7 +1348,7 @@ Rows: 14
 Immigration judge codes
 
 Source file: `tblLookupJudge.csv`
-Rows: 1,840
+Rows: 1,881
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -1373,7 +1359,7 @@ Rows: 1,840
 | blnLastOnWheel | BOOLEAN | 0.0% | false |  |
 | blnSkippedOnWheel | BOOLEAN | 0.0% | true |  |
 | blnActive | BOOLEAN | 0.0% | false |  |
-| datModifiedOn | DATE | 10.3% | 2011-02-10 |  |
+| datModifiedOn | DATE | 10.0% | 2011-02-10 |  |
 | datCreatedOn | DATE | 0.0% | 2003-08-10 |  |
 | JUDGE_PHONE_NO | VARCHAR | 100.0% |  |  |
 | JUDGE_ZIP_2 | VARCHAR | 100.0% |  |  |
@@ -1390,17 +1376,17 @@ Rows: 1,840
 Loaded from tblLookupJudgeBaseCity.csv
 
 Source file: `tblLookupJudgeBaseCity.csv`
-Rows: 12,777
+Rows: 13,027
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
 | blnActive | BOOLEAN | 0.0% | true |  |
 | datModifiedOn | DATE | 0.0% | 2018-09-12 |  |
 | datCreatedOn | DATE | 0.0% | 2018-09-12 |  |
-| JUMODTIME | VARCHAR | 99.2% | 1625 |  |
-| JUMODDATE | VARCHAR | 99.2% | 2003-07-07 00:00:00.000 |  |
-| JUINTIME | VARCHAR | 99.2% | 1145 |  |
-| JUINDATE | VARCHAR | 99.2% | 2003-05-01 00:00:00.000 |  |
+| JUMODTIME | VARCHAR | 99.3% | 1625 |  |
+| JUMODDATE | VARCHAR | 99.3% | 2003-07-07 00:00:00.000 |  |
+| JUINTIME | VARCHAR | 99.3% | 1145 |  |
+| JUINDATE | VARCHAR | 99.3% | 2003-05-01 00:00:00.000 |  |
 | JUCOURTROOM4 | VARCHAR | 100.0% | COURTROOM #3 |  |
 | JUCOURTROOM3 | VARCHAR | 99.9% | CHICAGO, IL. 60605 |  |
 | JUCOURTROOM2 | VARCHAR | 99.8% | COURTROOM 4 |  |
@@ -1409,14 +1395,14 @@ Rows: 12,777
 | JULOC3 | VARCHAR | 99.8% | LGD |  |
 | JULOC2 | VARCHAR | 99.7% | WAD |  |
 | JULOC | VARCHAR | 98.1% | WAS |  |
-| JUTIME | VARCHAR | 89.6% | 1108 |  |
-| JUDATE | VARCHAR | 89.5% | 1999-12-01 00:00:00.000 |  |
-| JUBOOKFACT | VARCHAR | 88.7% | 02 |  |
-| JUDGE_PHONE_NO | VARCHAR | 88.8% | 6714727528 |  |
-| JUDGE_ZIP | VARCHAR | 88.7% | 969100000 |  |
-| JUDGE_STATE | VARCHAR | 88.7% | GU |  |
-| JUDGE_CITY | VARCHAR | 88.1% | UNK |  |
-| JUDGE_ST_ADDRESS | VARCHAR | 88.0% | UNK |  |
+| JUTIME | VARCHAR | 89.8% | 1108 |  |
+| JUDATE | VARCHAR | 89.7% | 1999-12-01 00:00:00.000 |  |
+| JUBOOKFACT | VARCHAR | 89.0% | 02 |  |
+| JUDGE_PHONE_NO | VARCHAR | 89.0% | 6714727528 |  |
+| JUDGE_ZIP | VARCHAR | 88.9% | 969100000 |  |
+| JUDGE_STATE | VARCHAR | 88.9% | GU |  |
+| JUDGE_CITY | VARCHAR | 88.4% | UNK |  |
+| JUDGE_ST_ADDRESS | VARCHAR | 88.3% | UNK |  |
 | JUDGE_NAME | VARCHAR | 0.0% | KHAN, AMIENA A. |  |
 | JUDGE_CODE | VARCHAR | 0.0% | AAK |  |
 | BASE_CITY_CODE | VARCHAR | 0.0% | ADL | Joins to lu_base_city.BASE_CITY_CODE |
@@ -1442,7 +1428,7 @@ Rows: 6
 Language codes
 
 Source file: `tblLanguage.csv`
-Rows: 743
+Rows: 747
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -1541,7 +1527,7 @@ Rows: 4
 Loaded from tblLookupOfficeLocation.csv
 
 Source file: `tblLookupOfficeLocation.csv`
-Rows: 265
+Rows: 266
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -1773,96 +1759,96 @@ Rows: 7
 Motions filed in proceedings
 
 Source file: `tbl_Court_Motions.csv`
-Rows: 9,178,220
+Rows: 9,323,788
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
 | column42 | VARCHAR | 100.0% | A.2.a |  |
-| column41 | VARCHAR | 99.4% | 2007-03-08 20:01:00.000 |  |
+| column41 | VARCHAR | 99.4% | 2005-01-27 14:26:00.000 |  |
 | strDJScenario | VARCHAR | 0.0% | 0 |  |
 | BLNDELETED_Remove | BOOLEAN | 100.0% |  |  |
-| SCHEDULED_HEAR_LOC_Remove | VARCHAR | 97.8% | WAS |  |
+| SCHEDULED_HEAR_LOC_Remove | VARCHAR | 97.9% | KRO |  |
 | O_CLOCK_OPTION | VARCHAR | 99.0% | S |  |
-| E_28_DATE | DATE | 99.0% | 1988-12-02 |  |
+| E_28_DATE | DATE | 99.0% | 1999-02-16 |  |
 | E_28_RECPTFLAG_Remove | VARCHAR | 100.0% |  |  |
-| STRCERTOFSERVICECODE | VARCHAR | 14.0% | C |  |
-| STRFILINGMETHOD | VARCHAR | 4.7% | W |  |
+| STRCERTOFSERVICECODE | VARCHAR | 13.8% | O |  |
+| STRFILINGMETHOD | VARCHAR | 4.6% | W |  |
 | STRFILINGPARTY | VARCHAR | 2.9% | 0000000000 |  |
 | DATE_TO_BIA_UPDATE_Remove | DATE | 100.0% |  |  |
-| DATE_RECD_FROM_BIA | DATE | 100.0% | 1974-11-14 |  |
-| DATE_MAILED_TO_IJ | DATE | 100.0% | 1974-11-14 |  |
-| DECISION_RENDERED_Remove | VARCHAR | 100.0% | 1974-11-14 00:00:00.000 |  |
-| DATE_TO_BIA | DATE | 100.0% | 1974-11-14 |  |
-| DATE_APPEAL_DUE | DATE | 94.0% | 2002-02-19 |  |
+| DATE_RECD_FROM_BIA | DATE | 100.0% | 1992-04-28 |  |
+| DATE_MAILED_TO_IJ | DATE | 100.0% | 1992-06-03 |  |
+| DECISION_RENDERED_Remove | VARCHAR | 100.0% | 1992-04-28 00:00:00.000 |  |
+| DATE_TO_BIA | DATE | 100.0% | 1992-04-28 |  |
+| DATE_APPEAL_DUE | DATE | 94.0% | 1999-07-19 |  |
 | JURISDICTION | VARCHAR | 98.1% | IJ |  |
 | STAY_GRANT | VARCHAR | 99.8% | G |  |
-| RESP_DUE_DATE | DATE | 4.3% | 1986-08-20 |  |
+| RESP_DUE_DATE | DATE | 4.3% | 1985-10-03 |  |
 | APPEAL_NOT_FILED | VARCHAR | 99.7% | X |  |
 | APPEAL_RSVD | VARCHAR | 99.0% | A |  |
-| WU_MSG_Remove | VARCHAR | 99.7% | FF |  |
-| DATMOTIONDUE | DATE | 94.7% | 1986-06-17 |  |
-| MOTION_RECD_DATE | DATE | 0.5% | 1988-02-18 |  |
-| COMP_DATE | DATE | 1.6% | 1989-08-14 |  |
-| DEC | VARCHAR | 1.6% | G |  |
-| IJ_NAME_Remove | VARCHAR | 97.2% | JOAN V. CHURCHILL |  |
-| IJ_CODE | VARCHAR | 3.0% | JVC | Joins to lu_judge.JUDGE_CODE |
-| HEARING_LOC_CODE | VARCHAR | 0.0% | WAS | Joins to lu_hearing_location.LOC_CODE |
-| BASE_CITY_CODE | VARCHAR | 0.0% | WAS | Joins to lu_base_city.BASE_CITY_CODE |
+| WU_MSG_Remove | VARCHAR | 99.7% | 3C |  |
+| DATMOTIONDUE | DATE | 94.7% | 2009-07-06 |  |
+| MOTION_RECD_DATE | DATE | 0.5% | 1985-09-23 |  |
+| COMP_DATE | DATE | 1.7% | 1985-10-11 |  |
+| DEC | VARCHAR | 1.7% | D |  |
+| IJ_NAME_Remove | VARCHAR | 97.3% | SIDNEY B. MAJURE, KR |  |
+| IJ_CODE | VARCHAR | 3.0% | PDF | Joins to lu_judge.JUDGE_CODE |
+| HEARING_LOC_CODE | VARCHAR | 0.0% | KRO | Joins to lu_hearing_location.LOC_CODE |
+| BASE_CITY_CODE | VARCHAR | 0.0% | KRO | Joins to lu_base_city.BASE_CITY_CODE |
 | REJ_Remove | VARCHAR | 100.0% | A |  |
-| INPUT_TIME | VARCHAR | 0.0% | 1507 |  |
-| INPUT_DATE | DATE | 0.0% | 1989-02-22 |  |
-| UPDATE_TIME | VARCHAR | 0.2% | 0853 |  |
-| UPDATE_DATE | DATE | 0.2% | 1989-08-16 |  |
-| SUB_GENERATION | VARCHAR | 97.0% | 99 |  |
-| GENERATION | VARCHAR | 0.0% | 99 |  |
+| INPUT_TIME | VARCHAR | 0.0% | 0847 |  |
+| INPUT_DATE | DATE | 0.0% | 1985-09-24 |  |
+| UPDATE_TIME | VARCHAR | 0.2% | 1054 |  |
+| UPDATE_DATE | DATE | 0.2% | 2009-02-26 |  |
+| SUB_GENERATION | VARCHAR | 97.1% | 99 |  |
+| GENERATION | VARCHAR | 0.0% | 98 |  |
 | REC_TYPE | VARCHAR | 0.0% | SA |  |
-| OSC_DATE | DATE | 0.0% | 1968-10-24 |  |
-| IDNCASE | INTEGER | 0.0% | 2047365 | Primary case ID, joins across all core tables |
-| IDNPROCEEDING | INTEGER | 0.0% | 41 | Proceeding ID, joins proceedings to charges, schedule, motions |
-| IDNMOTION | INTEGER | 0.0% | 20 |  |
+| OSC_DATE | DATE | 0.0% | 1985-09-16 |  |
+| IDNCASE | INTEGER | 0.0% | 2300013 | Primary case ID, joins across all core tables |
+| IDNPROCEEDING | INTEGER | 0.0% | 435837 | Proceeding ID, joins proceedings to charges, schedule, motions |
+| IDNMOTION | INTEGER | 0.0% | 456782 |  |
 
 ## pro_bono
 
 Pro bono screening records
 
 Source file: `tblProBono.csv`
-Rows: 68,485
+Rows: 68,736
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
 | strCustody | VARCHAR | 5.9% | D |  |
-| datModifiedOn | DATE | 82.7% | 2011-11-29 |  |
-| datCreatedOn | DATE | 5.8% | 2011-11-22 |  |
+| datModifiedOn | DATE | 82.7% | 2018-06-27 |  |
+| datCreatedOn | DATE | 5.8% | 2018-06-26 |  |
 | blnProcessed | BOOLEAN | 0.0% | false |  |
-| strDCZip | VARCHAR | 96.9% | 773510000 |  |
-| strDCState | VARCHAR | 96.9% | TX |  |
-| strDCCity | VARCHAR | 96.6% | Livingston |  |
-| strDCAddress2 | VARCHAR | 96.6% | 3400 FM 350 South |  |
-| strDCAddress1 | VARCHAR | 96.5% | DHS/ICE OCC -POK |  |
-| ScreenerIdn | VARCHAR | 95.4% | 0 |  |
-| strIntrprLang | VARCHAR | 100.0% | GER |  |
+| strDCZip | VARCHAR | 96.9% | 923010000 |  |
+| strDCState | VARCHAR | 96.9% | CA |  |
+| strDCCity | VARCHAR | 96.6% | Adelanto, |  |
+| strDCAddress2 | VARCHAR | 96.6% | 10400 Rancho Road |  |
+| strDCAddress1 | VARCHAR | 96.5% | DHS/ICE Office of Chief Counse |  |
+| ScreenerIdn | VARCHAR | 95.4% | 73 |  |
+| strIntrprLang | VARCHAR | 100.0% | ZAR |  |
 | blnIntrpr | BOOLEAN | 0.0% | false |  |
-| idnRepl | INTEGER | 0.0% | 21739 |  |
-| datBriefCurrentlyDueAlien | DATE | 0.9% | 2011-12-07 |  |
-| idnAppeal | INTEGER | 0.5% | 4963319 |  |
-| datmailedtoNGO | DATE | 96.4% | 2011-12-05 |  |
-| Inmate_Housing | VARCHAR | 90.8% | RVS |  |
-| Date_Of_Entry | DATE | 30.7% | 2011-04-08 |  |
-| CaseID | VARCHAR | 78.2% | EM |  |
+| idnRepl | INTEGER | 0.0% | 33282 |  |
+| datBriefCurrentlyDueAlien | DATE | 0.9% | 2018-07-13 |  |
+| idnAppeal | INTEGER | 0.5% | 5182436 |  |
+| datmailedtoNGO | DATE | 96.4% | 2016-11-22 |  |
+| Inmate_Housing | VARCHAR | 90.8% | MV |  |
+| Date_Of_Entry | DATE | 30.7% | 2016-11-02 |  |
+| CaseID | VARCHAR | 78.2% | PC |  |
 | DCO_Location | VARCHAR | 91.3% | F |  |
 | OptionA | VARCHAR | 0.0% | -1 |  |
 | blnSelectedbyScreener | BOOLEAN | 0.0% | false |  |
-| blnSelectedbyCoordinator | BOOLEAN | 0.0% | false |  |
-| datROPreview | DATE | 95.9% | 2011-12-02 |  |
+| blnSelectedbyCoordinator | BOOLEAN | 0.0% | true |  |
+| datROPreview | DATE | 95.9% | 2016-11-22 |  |
 | strPossibility | VARCHAR | 99.8% | Low Possibility |  |
-| strINSStatus | VARCHAR | 96.3% | Lawful Permanent Resident |  |
-| strAlienSex | VARCHAR | 50.6% | M |  |
-| strAlienRegion | VARCHAR | 96.5% | Livingston, TX |  |
+| strINSStatus | VARCHAR | 96.3% | Arriving Alien |  |
+| strAlienSex | VARCHAR | 50.4% | M |  |
+| strAlienRegion | VARCHAR | 96.5% | Adelanto, CA |  |
 | strA3 | VARCHAR | 100.0% |  |  |
 | strA2 | VARCHAR | 100.0% |  |  |
 | strA1 | VARCHAR | 100.0% |  |  |
 | CRIM_IND | VARCHAR | 0.5% | N |  |
-| other_comp | VARCHAR | 99.5% | O |  |
+| other_comp | VARCHAR | 99.5% | A |  |
 | Dec_Code | VARCHAR | 0.5% | X |  |
 | P_EOIR42B_Recd | VARCHAR | 89.6% | X |  |
 | P_EOIR42A_Recd | VARCHAR | 95.6% | X |  |
@@ -1871,19 +1857,19 @@ Rows: 68,485
 | recd_245 | VARCHAR | 98.2% | X |  |
 | recd_212C | VARCHAR | 99.7% | X |  |
 | Charge_6 | VARCHAR | 99.9% | 237a02C |  |
-| Charge_5 | VARCHAR | 99.6% | 212a02Ai  I |  |
-| Charge_4 | VARCHAR | 98.7% | 212a02Ai  I |  |
-| Charge_3 | VARCHAR | 95.2% | 212a02Ai  II |  |
-| Charge_2 | VARCHAR | 79.7% | 237a02Aiii |  |
-| Charge_1 | VARCHAR | 1.1% | 237a02Aiii |  |
+| Charge_5 | VARCHAR | 99.6% | 237a02Aiii |  |
+| Charge_4 | VARCHAR | 98.7% | 237a02Aii |  |
+| Charge_3 | VARCHAR | 95.2% | 237a02Bi |  |
+| Charge_2 | VARCHAR | 79.7% | 212a06Ai |  |
+| Charge_1 | VARCHAR | 1.1% | 212a06Ai |  |
 | blnOARequestedbyAmicus | BOOLEAN | 0.0% | false |  |
 | blnOARequestedbyINS | BOOLEAN | 0.0% | false |  |
 | blnOARequestedbyAlien | BOOLEAN | 0.0% | false |  |
 | strLang | VARCHAR | 0.2% | SP |  |
-| strNat | VARCHAR | 0.2% | MEXICO |  |
+| strNat | VARCHAR | 0.2% | EL SALVADOR |  |
 | strFiledby | VARCHAR | 0.0% | A |  |
 | strProceedingIHP | VARCHAR | 92.4% | F |  |
-| datTranscriptServedAlien | DATE | 0.0% | 2011-11-16 |  |
+| datTranscriptServedAlien | DATE | 0.0% | 2018-06-22 |  |
 | strCorFacility | VARCHAR | 92.5% | F |  |
 | WD_DEC | VARCHAR | 100.0% | D |  |
 | VD_DEC | VARCHAR | 87.8% | G |  |
@@ -1891,7 +1877,7 @@ Rows: 68,485
 | P_EOIR42A_DEC | VARCHAR | 95.6% | D |  |
 | Other_dec2 | VARCHAR | 99.8% | D |  |
 | Other_dec1 | VARCHAR | 35.5% | D |  |
-| NBR_OF_CHGS | VARCHAR | 1.0% | 02 |  |
+| NBR_OF_CHGS | VARCHAR | 1.0% | 1 |  |
 | DEC_245 | VARCHAR | 98.2% | D |  |
 | DEC_212C | VARCHAR | 99.7% | D |  |
 | Case_type | VARCHAR | 0.0% | RMV |  |
@@ -1901,64 +1887,64 @@ Rows: 68,485
 Proceedings: hearings, decisions, judges, charges
 
 Source file: `B_TblProceeding.csv`
-Rows: 16,899,722
+Rows: 16,977,771
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
-| DATE_RELEASED | DATE | 86.6% | 2026-09-13 |  |
-| DATE_DETAINED | DATE | 75.9% | 2026-09-14 |  |
-| AGGRAVATE_FELON | BOOLEAN | 25.4% | false |  |
+| DATE_RELEASED | DATE | 86.6% | 2007-09-11 |  |
+| DATE_DETAINED | DATE | 75.8% | 2007-03-11 |  |
+| AGGRAVATE_FELON | BOOLEAN | 25.2% | false |  |
 | IHP | VARCHAR | 98.4% | S |  |
 | CRIM_IND | VARCHAR | 2.5% | N |  |
 | CORRECTIONAL_FAC | VARCHAR | 97.7% | S |  |
-| SCHEDULED_HEAR_LOC | VARCHAR | 74.6% | SNA |  |
-| LANG | VARCHAR | 0.1% | SP | Joins to lu_language.LANG_CODE |
+| SCHEDULED_HEAR_LOC | VARCHAR | 74.7% | NYD |  |
+| LANG | VARCHAR | 0.1% | TAM | Joins to lu_language.LANG_CODE |
 | NAT | VARCHAR | 0.3% | MX | Joins to lu_nationality.NAT_CODE |
 | CASE_TYPE | VARCHAR | 0.0% | RMV | Joins to lu_case_type.CASE_TYPE_CODE |
-| CUSTODY | VARCHAR | 0.0% | D | Joins to lu_custody_status.CUSTODY_CODE |
-| TRANSFER_STATUS | VARCHAR | 67.2% | C |  |
-| DATE_APPEAL_DUE_STATUS | DATE | 30.0% | 2026-10-21 |  |
-| TRANSFER_TO | VARCHAR | 81.0% | EDN |  |
-| VENUE_CHG_GRANTED | DATE | 81.0% | 2026-09-21 |  |
-| ABSENTIA | VARCHAR | 21.0% | N |  |
-| COMP_DATE | DATE | 18.0% | 2026-09-21 |  |
-| APPEAL_NOT_FILED | VARCHAR | 96.8% | X |  |
-| APPEAL_RSVD | VARCHAR | 89.2% | B |  |
-| OTHER_COMP | VARCHAR | 73.7% | T |  |
-| DEPORTED_2 | VARCHAR | 99.1% | HO |  |
-| DEPORTED_1 | VARCHAR | 62.6% | ES |  |
-| DEC_CODE | VARCHAR | 44.3% | V | Joins to lu_court_decision.COURT_DEC_CODE |
-| DEC_TYPE | VARCHAR | 32.7% | W |  |
-| HEARING_TIME | VARCHAR | 3.2% | 0830 |  |
-| HEARING_DATE | DATE | 3.3% | 2026-09-30 |  |
-| TRANS_NBR | VARCHAR | 62.6% | 02 |  |
-| PREV_IJ_CODE | VARCHAR | 81.2% | NIC |  |
-| PREV_HEARING_BASE | VARCHAR | 81.0% | OTM |  |
-| PREV_HEARING_LOC | VARCHAR | 81.0% | OTM |  |
-| TRANS_IN_DATE | DATE | 81.1% | 2026-09-14 |  |
-| IJ_CODE | VARCHAR | 0.9% | WJW | Joins to lu_judge.JUDGE_CODE |
-| HEARING_LOC_CODE | VARCHAR | 0.0% | IDP | Joins to lu_hearing_location.LOC_CODE |
-| BASE_CITY_CODE | VARCHAR | 0.0% | INP | Joins to lu_base_city.BASE_CITY_CODE |
-| INPUT_DATE | DATE | 2.8% | 2026-09-14 |  |
-| OSC_DATE | DATE | 0.6% | 2026-09-14 |  |
-| IDNCASE | INTEGER | 0.0% | 15762247 | Primary case ID, joins across all core tables |
-| IDNPROCEEDING | INTEGER | 0.0% | 17539552 | Proceeding ID, joins proceedings to charges, schedule, motions |
+| CUSTODY | VARCHAR | 0.0% | R | Joins to lu_custody_status.CUSTODY_CODE |
+| TRANSFER_STATUS | VARCHAR | 67.0% | T |  |
+| DATE_APPEAL_DUE_STATUS | DATE | 29.5% | 2000-04-10 |  |
+| TRANSFER_TO | VARCHAR | 80.9% | NYD |  |
+| VENUE_CHG_GRANTED | DATE | 80.9% | 2010-06-22 |  |
+| ABSENTIA | VARCHAR | 20.6% | Y |  |
+| COMP_DATE | DATE | 17.6% | 2000-03-10 |  |
+| APPEAL_NOT_FILED | VARCHAR | 96.9% | X |  |
+| APPEAL_RSVD | VARCHAR | 89.1% | B |  |
+| OTHER_COMP | VARCHAR | 73.6% | T |  |
+| DEPORTED_2 | VARCHAR | 99.1% | MX |  |
+| DEPORTED_1 | VARCHAR | 62.2% | CE |  |
+| DEC_CODE | VARCHAR | 43.9% | X | Joins to lu_court_decision.COURT_DEC_CODE |
+| DEC_TYPE | VARCHAR | 32.3% | O |  |
+| HEARING_TIME | VARCHAR | 3.2% | 0800 |  |
+| HEARING_DATE | DATE | 3.3% | 2000-03-10 |  |
+| TRANS_NBR | VARCHAR | 62.6% | 01 |  |
+| PREV_IJ_CODE | VARCHAR | 81.2% | WVW |  |
+| PREV_HEARING_BASE | VARCHAR | 80.9% | ELZ |  |
+| PREV_HEARING_LOC | VARCHAR | 80.9% | WLC |  |
+| TRANS_IN_DATE | DATE | 81.0% | 1999-12-09 |  |
+| IJ_CODE | VARCHAR | 0.9% | AAV | Joins to lu_judge.JUDGE_CODE |
+| HEARING_LOC_CODE | VARCHAR | 0.0% | NYD | Joins to lu_hearing_location.LOC_CODE |
+| BASE_CITY_CODE | VARCHAR | 0.0% | NYV | Joins to lu_base_city.BASE_CITY_CODE |
+| INPUT_DATE | DATE | 2.8% | 1999-12-08 |  |
+| OSC_DATE | DATE | 0.6% | 1999-10-22 |  |
+| IDNCASE | INTEGER | 0.0% | 3653339 | Primary case ID, joins across all core tables |
+| IDNPROCEEDING | INTEGER | 0.0% | 2001478 | Proceeding ID, joins proceedings to charges, schedule, motions |
 
 ## representatives
 
 Attorney representation records
 
 Source file: `tbl_RepsAssigned.csv`
-Rows: 27,105,444
+Rows: 27,312,598
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
 | BLNPRIMEATTY | BOOLEAN | 0.0% | true |  |
 | E_28_DATE | DATE | 51.6% | 2004-04-06 |  |
-| E_27_DATE | DATE | 95.9% | 2004-02-04 |  |
-| INS_TA_DATE_ASSIGNED | VARCHAR | 44.0% | 2009-03-10 00:00:00.000 |  |
-| BASE_CITY_CODE | VARCHAR | 35.2% | WAS | Joins to lu_base_city.BASE_CITY_CODE |
-| PARENT_IDN | VARCHAR | 0.0% | 2047751 |  |
+| E_27_DATE | DATE | 95.8% | 2004-02-04 |  |
+| INS_TA_DATE_ASSIGNED | VARCHAR | 43.8% | 2009-03-10 00:00:00.000 |  |
+| BASE_CITY_CODE | VARCHAR | 35.5% | WAS | Joins to lu_base_city.BASE_CITY_CODE |
+| PARENT_IDN | VARCHAR | 0.0% | 127415 |  |
 | PARENT_TABLE | VARCHAR | 0.0% | A_Tblcase |  |
 | STRATTYTYPE | VARCHAR | 0.0% | ALIEN |  |
 | STRATTYLEVEL | VARCHAR | 0.0% | COURT |  |
@@ -1970,47 +1956,47 @@ Rows: 27,105,444
 Hearing schedule entries with calendar type and adjournments
 
 Source file: `tbl_schedule.csv`
-Rows: 48,492,125
+Rows: 48,896,352
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
-| EOIRAttorneyID | VARCHAR | 59.2% | FBE5787E-68C3-4F0A-90C3-96668DB4D289 |  |
+| EOIRAttorneyID | VARCHAR | 59.2% | 636CADCD-5287-4828-AE99-DDE36539F93B |  |
 | BLNCLOCKOVERRIDE | BOOLEAN | 0.0% | false |  |
-| NOTICE_CODE | VARCHAR | 42.1% | 7P |  |
-| SCHEDULE_TYPE | VARCHAR | 0.0% | MM |  |
-| LNGSESSNID | VARCHAR | 19.5% | 19308066 |  |
-| ADJ_ELAP_DAYS | VARCHAR | 47.0% | 0311 |  |
-| ADJ_MSG | VARCHAR | 85.9% | V6 |  |
-| ADJ_MEDIUM | VARCHAR | 11.9% | A |  |
-| ADJ_RSN | VARCHAR | 13.3% | 32 | Joins to lu_adjournment.ADJ_RSN_CODE |
-| ADJ_TIME_STOP | VARCHAR | 10.0% | 1330 |  |
-| ADJ_TIME_START | VARCHAR | 0.0% | 1300 |  |
-| ADJ_DATE | DATE | 0.0% | 2025-08-14 |  |
-| CAL_TYPE | VARCHAR | 0.0% | M | Joins to lu_cal_type.CAL_TYPE_CODE |
+| NOTICE_CODE | VARCHAR | 41.8% | T3 |  |
+| SCHEDULE_TYPE | VARCHAR | 0.0% | II |  |
+| LNGSESSNID | VARCHAR | 19.4% | 15827969 |  |
+| ADJ_ELAP_DAYS | VARCHAR | 46.8% | 0137 |  |
+| ADJ_MSG | VARCHAR | 86.0% | SL |  |
+| ADJ_MEDIUM | VARCHAR | 11.7% | H |  |
+| ADJ_RSN | VARCHAR | 12.9% | 9A | Joins to lu_adjournment.ADJ_RSN_CODE |
+| ADJ_TIME_STOP | VARCHAR | 9.9% | 1730 |  |
+| ADJ_TIME_START | VARCHAR | 0.0% | 1430 |  |
+| ADJ_DATE | DATE | 0.0% | 2022-11-08 |  |
+| CAL_TYPE | VARCHAR | 0.0% | I | Joins to lu_cal_type.CAL_TYPE_CODE |
 | ASSIGNMENT_PATH | VARCHAR | 85.3% | W |  |
-| UPDATE_TIME | VARCHAR | 0.0% | 0135 |  |
-| UPDATE_DATE | DATE | 0.0% | 2025-08-14 |  |
-| INPUT_TIME | VARCHAR | 0.0% | 1241 |  |
-| INPUT_DATE | DATE | 0.0% | 2023-12-19 |  |
+| UPDATE_TIME | VARCHAR | 0.0% | 1135 |  |
+| UPDATE_DATE | DATE | 0.0% | 2023-03-21 |  |
+| INPUT_TIME | VARCHAR | 0.0% | 1145 |  |
+| INPUT_DATE | DATE | 0.0% | 2022-05-25 |  |
 | INTERPRETER_CODE | VARCHAR | 100.0% | KSS |  |
-| IJ_CODE | VARCHAR | 0.0% | LTF | Joins to lu_judge.JUDGE_CODE |
-| BASE_CITY_CODE | VARCHAR | 0.0% | PHI | Joins to lu_base_city.BASE_CITY_CODE |
-| HEARING_LOC_CODE | VARCHAR | 0.0% | PHI | Joins to lu_hearing_location.LOC_CODE |
-| LANG | VARCHAR | 3.5% | CRE | Joins to lu_language.LANG_CODE |
+| IJ_CODE | VARCHAR | 0.0% | RDD | Joins to lu_judge.JUDGE_CODE |
+| BASE_CITY_CODE | VARCHAR | 0.0% | NYV | Joins to lu_base_city.BASE_CITY_CODE |
+| HEARING_LOC_CODE | VARCHAR | 0.0% | VAT | Joins to lu_hearing_location.LOC_CODE |
+| LANG | VARCHAR | 3.5% | SP | Joins to lu_language.LANG_CODE |
 | REC_TYPE | VARCHAR | 0.0% | X |  |
 | SUB_GENERATION | VARCHAR | 95.4% | 99 |  |
 | GENERATION | VARCHAR | 0.0% | 99 |  |
-| OSC_DATE | DATE | 0.0% | 2023-12-19 |  |
-| IDNCASE | INTEGER | 0.0% | 13250605 | Primary case ID, joins across all core tables |
-| IDNPROCEEDING | INTEGER | 0.0% | 13821713 | Proceeding ID, joins proceedings to charges, schedule, motions |
-| IDNSCHEDULE | INTEGER | 0.0% | 47975332 |  |
+| OSC_DATE | DATE | 0.0% | 2021-12-11 |  |
+| IDNCASE | INTEGER | 0.0% | 10203803 | Primary case ID, joins across all core tables |
+| IDNPROCEEDING | INTEGER | 0.0% | 914346 | Proceeding ID, joins proceedings to charges, schedule, motions |
+| IDNSCHEDULE | INTEGER | 0.0% | 41649822 |  |
 
 ## three_mbr_referrals
 
 Loaded from tblThreeMbrReferrals.csv
 
 Source file: `tblThreeMbrReferrals.csv`
-Rows: 85,059
+Rows: 85,206
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -2023,36 +2009,36 @@ Rows: 85,059
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
-| IDNCASE | INTEGER | 0.0% | 14258892 | Primary case ID, joins across all core tables |
-| NAT | VARCHAR | 1.0% | BL | Joins to lu_nationality.NAT_CODE |
-| country | VARCHAR | 1.0% | BOLIVIA |  |
+| IDNCASE | INTEGER | 0.0% | 5204149 | Primary case ID, joins across all core tables |
+| NAT | VARCHAR | 1.0% | MX | Joins to lu_nationality.NAT_CODE |
+| country | VARCHAR | 1.0% | ECUADOR |  |
 | LANG | VARCHAR | 1.2% | SP | Joins to lu_language.LANG_CODE |
-| Sex | VARCHAR | 44.9% | M |  |
+| Sex | VARCHAR | 44.7% | M |  |
 | CUSTODY | VARCHAR | 1.0% | D | Joins to lu_custody_status.CUSTODY_CODE |
-| CASE_TYPE | VARCHAR | 0.0% | CFR | Joins to lu_case_type.CASE_TYPE_CODE |
+| CASE_TYPE | VARCHAR | 0.0% | RMV | Joins to lu_case_type.CASE_TYPE_CODE |
 | LPR | BOOLEAN | 91.7% | false |  |
-| DATE_OF_ENTRY | DATE | 38.7% | 2019-08-18 |  |
+| DATE_OF_ENTRY | DATE | 38.8% | 2004-08-01 |  |
 | C_BIRTHDATE | DATE | 100.0% | 2024-05-31 |  |
-| DATE_DETAINED | DATE | 81.1% | 2024-06-24 |  |
-| DATE_RELEASED | DATE | 92.4% | 2005-05-11 |  |
+| DATE_DETAINED | DATE | 81.1% | 2024-05-15 |  |
+| DATE_RELEASED | DATE | 92.4% | 2024-09-03 |  |
 | DETENTION_FACILITY_TYPE | VARCHAR | 100.0% | M |  |
-| first_hearing_date | DATE | 2.5% | 2024-06-25 |  |
-| OSC_DATE | DATE | 2.5% | 2024-06-24 |  |
-| days_osc_to_hearing | BIGINT | 2.5% | 1 |  |
-| days_detained_to_hearing | BIGINT | 82.6% | 1 |  |
-| BASE_CITY_CODE | VARCHAR | 2.5% | SDC | Joins to lu_base_city.BASE_CITY_CODE |
+| first_hearing_date | DATE | 2.5% | 2024-06-28 |  |
+| OSC_DATE | DATE | 2.5% | 2024-05-14 |  |
+| days_osc_to_hearing | BIGINT | 2.5% | 181 |  |
+| days_detained_to_hearing | BIGINT | 82.5% | 29 |  |
+| BASE_CITY_CODE | VARCHAR | 2.5% | NEW | Joins to lu_base_city.BASE_CITY_CODE |
 
 ## v_first_hearing
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
-| IDNCASE | INTEGER | 0.0% | 15762247 | Primary case ID, joins across all core tables |
+| IDNCASE | INTEGER | 0.0% | 6530018 | Primary case ID, joins across all core tables |
 | IDNPROCEEDING | INTEGER | 0.0% | 3199700 | Proceeding ID, joins proceedings to charges, schedule, motions |
 | BASE_CITY_CODE | VARCHAR | 0.0% | OMA | Joins to lu_base_city.BASE_CITY_CODE |
 | CUSTODY | VARCHAR | 0.0% | D | Joins to lu_custody_status.CUSTODY_CODE |
 | CASE_TYPE | VARCHAR | 0.0% | RMV | Joins to lu_case_type.CASE_TYPE_CODE |
-| OSC_DATE | DATE | 0.0% | 2019-04-17 |  |
-| first_hearing_date | DATE | 0.0% | 2026-09-30 |  |
+| OSC_DATE | DATE | 0.0% | 2013-04-17 |  |
+| first_hearing_date | DATE | 0.0% | 2024-07-25 |  |
 | DATE_DETAINED | DATE | 82.1% | 2006-10-24 |  |
 | days_osc_to_hearing | BIGINT | 0.0% | 10 |  |
 | days_detained_to_hearing | BIGINT | 82.1% | 58 |  |
@@ -2062,46 +2048,46 @@ Rows: 85,059
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
-| IDNPROCEEDING | INTEGER | 0.0% | 17539558 | Proceeding ID, joins proceedings to charges, schedule, motions |
-| IDNCASE | INTEGER | 0.0% | 15617588 | Primary case ID, joins across all core tables |
-| OSC_DATE | DATE | 0.6% | 2026-06-26 |  |
-| INPUT_DATE | DATE | 2.8% | 2026-09-14 |  |
-| BASE_CITY_CODE | VARCHAR | 0.0% | JNA | Joins to lu_base_city.BASE_CITY_CODE |
-| HEARING_LOC_CODE | VARCHAR | 0.0% | RCC | Joins to lu_hearing_location.LOC_CODE |
-| IJ_CODE | VARCHAR | 0.9% | FSM | Joins to lu_judge.JUDGE_CODE |
-| TRANS_IN_DATE | DATE | 81.1% | 2026-09-24 |  |
-| PREV_HEARING_LOC | VARCHAR | 81.0% | DED |  |
-| PREV_HEARING_BASE | VARCHAR | 81.0% | DET |  |
-| PREV_IJ_CODE | VARCHAR | 81.2% | MJJ |  |
+| IDNPROCEEDING | INTEGER | 0.0% | 2001478 | Proceeding ID, joins proceedings to charges, schedule, motions |
+| IDNCASE | INTEGER | 0.0% | 3653339 | Primary case ID, joins across all core tables |
+| OSC_DATE | DATE | 0.6% | 2016-07-18 |  |
+| INPUT_DATE | DATE | 2.8% | 1999-12-08 |  |
+| BASE_CITY_CODE | VARCHAR | 0.0% | NYV | Joins to lu_base_city.BASE_CITY_CODE |
+| HEARING_LOC_CODE | VARCHAR | 0.0% | NYD | Joins to lu_hearing_location.LOC_CODE |
+| IJ_CODE | VARCHAR | 0.9% | AAV | Joins to lu_judge.JUDGE_CODE |
+| TRANS_IN_DATE | DATE | 81.0% | 1999-12-09 |  |
+| PREV_HEARING_LOC | VARCHAR | 80.9% | POK |  |
+| PREV_HEARING_BASE | VARCHAR | 80.9% | SFR |  |
+| PREV_IJ_CODE | VARCHAR | 81.2% | HR |  |
 | TRANS_NBR | VARCHAR | 62.6% | 02 |  |
-| HEARING_DATE | DATE | 3.3% | 2026-09-30 |  |
-| HEARING_TIME | VARCHAR | 3.2% | 0930 |  |
-| DEC_TYPE | VARCHAR | 32.7% | W |  |
-| DEC_CODE | VARCHAR | 44.3% | V | Joins to lu_court_decision.COURT_DEC_CODE |
-| DEPORTED_1 | VARCHAR | 62.6% | ES |  |
+| HEARING_DATE | DATE | 3.3% | 2000-03-10 |  |
+| HEARING_TIME | VARCHAR | 3.2% | 0830 |  |
+| DEC_TYPE | VARCHAR | 32.3% | O |  |
+| DEC_CODE | VARCHAR | 43.9% | X | Joins to lu_court_decision.COURT_DEC_CODE |
+| DEPORTED_1 | VARCHAR | 62.2% | CE |  |
 | DEPORTED_2 | VARCHAR | 99.1% | HO |  |
-| OTHER_COMP | VARCHAR | 73.7% | T |  |
-| APPEAL_RSVD | VARCHAR | 89.2% | B |  |
-| APPEAL_NOT_FILED | VARCHAR | 96.8% | X |  |
-| COMP_DATE | DATE | 18.0% | 2026-09-30 |  |
-| ABSENTIA | VARCHAR | 21.0% | N |  |
-| VENUE_CHG_GRANTED | DATE | 81.0% | 2026-09-21 |  |
-| TRANSFER_TO | VARCHAR | 81.0% | EDN |  |
-| DATE_APPEAL_DUE_STATUS | DATE | 30.0% | 2026-10-30 |  |
-| TRANSFER_STATUS | VARCHAR | 67.2% | C |  |
+| OTHER_COMP | VARCHAR | 73.6% | C |  |
+| APPEAL_RSVD | VARCHAR | 89.1% | A |  |
+| APPEAL_NOT_FILED | VARCHAR | 96.9% | X |  |
+| COMP_DATE | DATE | 17.6% | 2000-03-10 |  |
+| ABSENTIA | VARCHAR | 20.6% | Y |  |
+| VENUE_CHG_GRANTED | DATE | 80.9% | 2010-06-22 |  |
+| TRANSFER_TO | VARCHAR | 80.9% | NYD |  |
+| DATE_APPEAL_DUE_STATUS | DATE | 29.5% | 2010-08-02 |  |
+| TRANSFER_STATUS | VARCHAR | 67.0% | C |  |
 | CUSTODY | VARCHAR | 0.0% | D | Joins to lu_custody_status.CUSTODY_CODE |
 | CASE_TYPE | VARCHAR | 0.0% | RMV | Joins to lu_case_type.CASE_TYPE_CODE |
-| NAT | VARCHAR | 0.3% | ES | Joins to lu_nationality.NAT_CODE |
+| NAT | VARCHAR | 0.3% | CE | Joins to lu_nationality.NAT_CODE |
 | LANG | VARCHAR | 0.1% | SP | Joins to lu_language.LANG_CODE |
-| SCHEDULED_HEAR_LOC | VARCHAR | 74.6% | SNA |  |
-| CORRECTIONAL_FAC | VARCHAR | 97.7% | S |  |
+| SCHEDULED_HEAR_LOC | VARCHAR | 74.7% | LAR |  |
+| CORRECTIONAL_FAC | VARCHAR | 97.7% | D |  |
 | CRIM_IND | VARCHAR | 2.5% | N |  |
 | IHP | VARCHAR | 98.4% | S |  |
-| AGGRAVATE_FELON | BOOLEAN | 25.4% | false |  |
-| DATE_DETAINED | DATE | 75.9% | 2026-06-26 |  |
-| DATE_RELEASED | DATE | 86.6% | 2019-11-22 |  |
+| AGGRAVATE_FELON | BOOLEAN | 25.2% | false |  |
+| DATE_DETAINED | DATE | 75.8% | 2008-12-18 |  |
+| DATE_RELEASED | DATE | 86.6% | 2009-01-13 |  |
 | court_name | VARCHAR | 0.0% | IMMIGRATION COURT |  |
-| judge_name | VARCHAR | 1.1% | Mwangi, Francis |  |
-| nationality_name | VARCHAR | 0.3% | EL SALVADOR |  |
-| country_name | VARCHAR | 0.3% | EL SALVADOR |  |
-| decision_description | VARCHAR | 44.3% | Voluntary Departure |  |
+| judge_name | VARCHAR | 1.0% | Benton, Jimmie Lee |  |
+| nationality_name | VARCHAR | 0.3% | SRI LANKA |  |
+| country_name | VARCHAR | 0.3% | SRI LANKA |  |
+| decision_description | VARCHAR | 43.9% | Remove |  |

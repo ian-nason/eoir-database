@@ -1,0 +1,884 @@
+[
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/A_TblCase.csv",
+    "columns": 39,
+    "accepted_unquoted_records": 12917019,
+    "excess_field_records": 113,
+    "invalid_utf8_records": 157,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/A_TblCaseIdentifier.csv",
+    "columns": 3,
+    "accepted_unquoted_records": 2712740,
+    "excess_field_records": 1,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 2,
+    "empty_lines": 93
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/B_TblProceedCharges.csv",
+    "columns": 5,
+    "accepted_unquoted_records": 19360281,
+    "excess_field_records": 5,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 11
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/B_TblProceeding.csv",
+    "columns": 38,
+    "accepted_unquoted_records": 16977700,
+    "excess_field_records": 71,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 46,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/D_TblAssociatedBond.csv",
+    "columns": 31,
+    "accepted_unquoted_records": 1664935,
+    "excess_field_records": 8,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 28,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/tbl_CasePriorityHistory.csv",
+    "columns": 5,
+    "accepted_unquoted_records": 151293,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/tbl_Court_Appln.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 16550318,
+    "excess_field_records": 15,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 14,
+    "empty_lines": 2
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/tbl_Court_Motions.csv",
+    "columns": 41,
+    "accepted_unquoted_records": 2,
+    "excess_field_records": 9323786,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 2,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/tbl_CustodyHistory.csv",
+    "columns": 5,
+    "accepted_unquoted_records": 10338874,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/tbl_EOIR_Attorney.csv",
+    "columns": 7,
+    "accepted_unquoted_records": 413071,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/tbl_JuvenileHistory.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 3189164,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/tbl_Lead_Rider.csv",
+    "columns": 11,
+    "accepted_unquoted_records": 2688803,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/tbl_RepsAssigned.csv",
+    "columns": 11,
+    "accepted_unquoted_records": 27312598,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/tbl_schedule.csv",
+    "columns": 30,
+    "accepted_unquoted_records": 48896352,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 8,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/tblAppeal.csv",
+    "columns": 17,
+    "accepted_unquoted_records": 1599713,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/tblAppeal2.csv",
+    "columns": 3,
+    "accepted_unquoted_records": 1294454,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/tblAppealFedCourts.csv",
+    "columns": 4,
+    "accepted_unquoted_records": 184372,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/tblProBono.csv",
+    "columns": 65,
+    "accepted_unquoted_records": 68736,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/EOIR Case Data/tblThreeMbrReferrals.csv",
+    "columns": 4,
+    "accepted_unquoted_records": 85206,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tbl_br_DeductCodes.csv",
+    "columns": 3,
+    "accepted_unquoted_records": 15,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblAdjournmentcodes.csv",
+    "columns": 8,
+    "accepted_unquoted_records": 124,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblBarCodeType.csv",
+    "columns": 7,
+    "accepted_unquoted_records": 141,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblDecCode.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 12,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblInmateHousing.csv",
+    "columns": 7,
+    "accepted_unquoted_records": 4752,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 44,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblINSoffice.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 75,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLanguage.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 747,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookUp_Appln.csv",
+    "columns": 15,
+    "accepted_unquoted_records": 40,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookup_BIACluster.csv",
+    "columns": 8,
+    "accepted_unquoted_records": 244,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookup_CasePriority.csv",
+    "columns": 8,
+    "accepted_unquoted_records": 6,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tbllookup_Category.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 7,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookup_INS_Clock_Entry_Status.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 8,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookup_Juvenile.csv",
+    "columns": 5,
+    "accepted_unquoted_records": 6,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookup3MbrReferredReason.csv",
+    "columns": 5,
+    "accepted_unquoted_records": 7,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupAlienNat.csv",
+    "columns": 7,
+    "accepted_unquoted_records": 256,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookUpAllegationStmt.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 3,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupAppealIssues.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 248,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tbllookupAppealType.csv",
+    "columns": 7,
+    "accepted_unquoted_records": 19,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupBaseCity.csv",
+    "columns": 98,
+    "accepted_unquoted_records": 97,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupBIA.csv",
+    "columns": 9,
+    "accepted_unquoted_records": 906,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupBIADecision.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 55,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupBIADecisionType.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 5,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupBoardMotions.csv",
+    "columns": 10,
+    "accepted_unquoted_records": 18,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tbllookupCal_Type.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 29,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupCallup_Reasons.csv",
+    "columns": 7,
+    "accepted_unquoted_records": 30,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookUpCaseIdentifier.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 122,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupCaseType.csv",
+    "columns": 7,
+    "accepted_unquoted_records": 13,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tbllookupCharges.csv",
+    "columns": 12,
+    "accepted_unquoted_records": 252,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupClaimedIssue.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 4,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupCommentTypeBoard.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 9,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupComponents.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 4,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupConsultedWith.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 5,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupContactChange.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 9,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupCountry.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 254,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupCourtAppDecisions.csv",
+    "columns": 7,
+    "accepted_unquoted_records": 14,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupCourtDecision.csv",
+    "columns": 9,
+    "accepted_unquoted_records": 217,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupCustodyStatus.csv",
+    "columns": 7,
+    "accepted_unquoted_records": 3,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookUpDDDecisionTypes.csv",
+    "columns": 8,
+    "accepted_unquoted_records": 23,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupDistrictLocation.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 290,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupFedCourtDecision.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 4,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupFedCourtRemandTo.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 2,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupFeeStatus.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 5,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupFeeType.csv",
+    "columns": 7,
+    "accepted_unquoted_records": 3,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupFiledBy.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 9,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupFiling_Method.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 4,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupFiling_Method_Party.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 10,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupFinalDisposition.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 4,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupHloc.csv",
+    "columns": 28,
+    "accepted_unquoted_records": 1387,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupHoldReason.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 37,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupHolidays.csv",
+    "columns": 7,
+    "accepted_unquoted_records": 613,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupInmate.csv",
+    "columns": 12,
+    "accepted_unquoted_records": 4851,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookUpINSAddress.csv",
+    "columns": 10,
+    "accepted_unquoted_records": 1470,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupINSLOC.csv",
+    "columns": 7,
+    "accepted_unquoted_records": 1020,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupINSTA.csv",
+    "columns": 5,
+    "accepted_unquoted_records": 9744,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupInTrPr.csv",
+    "columns": 8,
+    "accepted_unquoted_records": 94,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupInTrPrAgenda.csv",
+    "columns": 13,
+    "accepted_unquoted_records": 5,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupIntrPrLang.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 14,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupInTrPrLangGroup.csv",
+    "columns": 7,
+    "accepted_unquoted_records": 2,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupJudge.csv",
+    "columns": 18,
+    "accepted_unquoted_records": 1881,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupJudgeBaseCity.csv",
+    "columns": 27,
+    "accepted_unquoted_records": 13027,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupMotionType.csv",
+    "columns": 22,
+    "accepted_unquoted_records": 72,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupNationality.csv",
+    "columns": 8,
+    "accepted_unquoted_records": 251,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupNOTICE.csv",
+    "columns": 7,
+    "accepted_unquoted_records": 598,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupOAResponse.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 4,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupOfficeLocation.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 266,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupPriority.csv",
+    "columns": 7,
+    "accepted_unquoted_records": 16,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupRegion.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 2,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tbllookupSchedule_Type.csv",
+    "columns": 8,
+    "accepted_unquoted_records": 36,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupService_Method.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 6,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupSex.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 2,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupSpecialIssue.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 43,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupState.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 59,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupTranscribers.csv",
+    "columns": 11,
+    "accepted_unquoted_records": 14,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblLookupVote.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 7,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblPanels.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 20,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblResponsibleParty.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 3381,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblTeams.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 37,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Lookup/tblTortureConvID.csv",
+    "columns": 6,
+    "accepted_unquoted_records": 8,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  },
+  {
+    "file": "EOIR Case Data 2026-1101/Schema_Related/EOIRDB_Schema.csv",
+    "columns": 4,
+    "accepted_unquoted_records": 1051,
+    "excess_field_records": 0,
+    "invalid_utf8_records": 0,
+    "short_padded_records": 0,
+    "empty_lines": 0
+  }
+]
