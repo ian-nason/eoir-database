@@ -356,38 +356,17 @@ Every build runs the checks in `build_database.py` (row counts, type casting, re
 integrity, lookup coverage, view correctness, data freshness, end-to-end queries) and
 fails if any of them does; the numbers for the current file are in `VALIDATION.md`.
 
-- **Charge lookup coverage** must be at least 99.9%; the current release passed this check. See `VALIDATION.md` for the release audit.
-
-### Coming soon
-
-- More example analyses
+- **Charge lookup coverage** must be at least 99.9%; see `VALIDATION.md`.
 
 ### License
 
 MIT
 
 
-### November 16, 2026 — September 2026 source refresh
+### December 20, 2026 release — November 2026 source archive
 
-This release contains **174,560,256 stored rows across 98 source tables**, plus three views and internal metadata tables. It uses the September 2026 EOIR archive dated October 1. Relative to the prior release, all 97 existing source tables remain and the publisher’s 1,051-row `eoirdb_schema` reference is also retained. The database is 4,725,420,032 bytes, SHA-256 `b86bfdbca2867d5859ba625f76bb51e90218b47a78676712168c4c0fea856634`.
+This release contains **175,777,707 stored rows across 97 source tables** (19 core + 78 lookup), plus three views and internal metadata tables. It uses the DOJ EOIR archive dated November 1, 2026 (ZIP Last-Modified 2026-11-02; the edition the DOJ FOIA page listed as "October 2026"), retrieved December 20, 2026, and was built with the standard `build_database.py`. The publisher's `eoirdb_schema` reference sheet is not stored as a table — `build_database.py` loads the archive's `EOIR Case Data/` and `Lookup/` directories; the sheet's identity is recorded with the release evidence. The database is 5,095,567,360 bytes, SHA-256 `db8a8812d439bbfbf4186c0f06fead87159f236454c7064c5c317300d9cf10b3`.
 
-The independent streaming audit reconciled all 98 CSV members. Ninety-seven tables exactly match their nonempty raw record counts. The case source contains **159 records with invalid UTF-8**, which the established importer skips; 12,869,593 case rows are stored from 12,869,752 raw records. The source also has malformed tab-separated records: permissive parsing, padding and typed coercion follow the existing pipeline and do not establish raw-cell equality. No untyped fallback was used. All builder checks passed. These limits matter when interpreting small count differences; the original ZIP is archived with this release so the excluded source records remain available for investigation.
+The case source contains **157 records with invalid UTF-8**, which the importer skips; 12,917,132 case rows are stored from 12,917,289 raw records. The source also has malformed tab-separated records: permissive parsing, padding and typed coercion do not establish raw-cell equality. Charge-lookup coverage is 99.997%.
 
-Source hashes, table counts, the source-record reconciliation and baseline comparison are in `releases/2026-11-16` on GitHub and accompanying JSON files on Hugging Face. The complete original ZIP is [source-archive-2026-10-01.zip](https://huggingface.co/datasets/Nason/eoir-database/resolve/main/source-archive-2026-10-01.zip), SHA-256 `a1d0394d31a6b810b81ae91a676adef5d6839ead7ca33c8e3ee38653687a7d2f`. Use the immutable release commit when citing or downloading it.
-
-To replay with Python 3.11+ and the pinned project dependencies in a fresh checkout:
-
-```sh
-python refresh_20261116.py --archive source-archive-2026-10-01.zip
-```
-
-The release script verifies the entire ZIP before parsing, extracts one CSV at a time, preserves the ZIP and refuses to overwrite an existing partial build. It requires 25 GiB free at startup and keeps a 5 GiB extraction reserve, using one DuckDB thread, a 1 GiB buffer pool and at most 1 GiB spill. Engine limits do not cap total process memory. The general `build_database.py` workflow remains available for future source editions.
-
-
-### December 20, 2026 — November 2026 source refresh
-
-This release contains **175,777,707 stored rows across 97 source tables** (19 core + 78 lookup), plus three views and internal metadata tables. It uses the DOJ EOIR archive dated November 1, 2026 (ZIP Last-Modified 2026-11-02; the edition the DOJ FOIA page listed as "October 2026"), retrieved December 20, 2026, and was built with the standard `build_database.py`. Relative to the 2026-11-16 release, all 97 substantive source tables remain, no table lost rows, and the publisher's `eoirdb_schema` reference sheet is no longer stored as a table — `build_database.py` loads the archive's `EOIR Case Data/` and `Lookup/` directories; the sheet's identity is recorded with the release evidence. The database is 5,095,567,360 bytes, SHA-256 `db8a8812d439bbfbf4186c0f06fead87159f236454c7064c5c317300d9cf10b3`.
-
-The independent streaming audit hashed and counted all 98 CSV members. Ninety-six of the 97 stored tables exactly match their nonempty raw record counts. The case source contains **157 records with invalid UTF-8**, which the established importer skips; 12,917,132 case rows are stored from 12,917,289 raw records. The source also has malformed tab-separated records: permissive parsing, padding and typed coercion follow the existing pipeline and do not establish raw-cell equality. No untyped fallback was used. All builder checks passed (charge-lookup coverage 99.997%, floor 99.9%).
-
-Source hashes, per-table counts, the source-record reconciliation and the baseline comparison are in `releases/2026-12-20` on GitHub. The original ZIP (4,640,147,601 bytes, SHA-256 `e43dd93fe362bc60d0d357efdf533528a9594145e6a8012e7cce10e2bcb75ab3`) is retained locally by the maintainer; the September archive remains published on Hugging Face as `source-archive-2026-10-01.zip`. The release was published with datapond-build 0.1.5: database, `DICTIONARY.md` and `release-manifest.json` land in a single Hugging Face commit, the card is pinned to that immutable revision, and every file's exact identity is verified at the final revision before the registry entry moves. Use the immutable release commit when citing or downloading.
+Source hashes, per-table counts, the source-record reconciliation and the baseline comparison are in `releases/2026-12-20` on GitHub. The original ZIP (4,640,147,601 bytes, SHA-256 `e43dd93fe362bc60d0d357efdf533528a9594145e6a8012e7cce10e2bcb75ab3`) is retained locally by the maintainer; the September archive remains published on Hugging Face as [source-archive-2026-10-01.zip](https://huggingface.co/datasets/Nason/eoir-database/resolve/main/source-archive-2026-10-01.zip), SHA-256 `a1d0394d31a6b810b81ae91a676adef5d6839ead7ca33c8e3ee38653687a7d2f`. Use the immutable release commit when citing or downloading.
